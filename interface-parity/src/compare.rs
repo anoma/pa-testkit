@@ -19,6 +19,17 @@ impl Surface {
         values.sort();
     }
 
+    /// Records `value` under `key` unless it is there already: a definition
+    /// met again, such as a struct's wherever the ABI uses it, is one item.
+    pub fn insert_once(&mut self, key: impl Into<String>, value: impl Into<String>) {
+        let value = value.into();
+        let values = self.items.entry(key.into()).or_default();
+        if !values.contains(&value) {
+            values.push(value);
+            values.sort();
+        }
+    }
+
     /// Records the item under `key` as present: its one value is its
     /// presence, so recording it again changes nothing.
     pub fn insert_present(&mut self, key: impl Into<String>) {

@@ -106,22 +106,6 @@ solana = []
 reason = "anoma/dos-pm#142: the view function `paused` of the EVM adapter. The Solana program has no instruction for it; its client answers it with `ProtocolAdapterInstance::paused` (anoma-pa-solana-client, `contract`), read from the adapter's state account."
 
 [[excuse]]
-id = "adapter-read-risc-zero-verifier-router"
-pair = "pa-evm/crates/bindings/src/generated/protocol_adapter.rs ↔ solana-protocol-adapter/solana-pa-prototype/idl/protocol_adapter.json"
-key = "fn risc_zero_verifier_router"
-evm = ["() -> address"]
-solana = []
-reason = "anoma/dos-pm#142: the view function `RISC_ZERO_VERIFIER_ROUTER` of the EVM adapter. The Solana program has no instruction for it; its client answers it with `ProtocolAdapterInstance::risc_zero_verifier_router` (anoma-pa-solana-client, `contract`), read from the adapter's state account."
-
-[[excuse]]
-id = "adapter-read-risc-zero-verifier-selector"
-pair = "pa-evm/crates/bindings/src/generated/protocol_adapter.rs ↔ solana-protocol-adapter/solana-pa-prototype/idl/protocol_adapter.json"
-key = "fn risc_zero_verifier_selector"
-evm = ["() -> bytes4"]
-solana = []
-reason = "anoma/dos-pm#142: the view function `RISC_ZERO_VERIFIER_SELECTOR` of the EVM adapter. The Solana program has no instruction for it; its client answers it with `ProtocolAdapterInstance::risc_zero_verifier_selector` (anoma-pa-solana-client, `contract`), read from the adapter's state account."
-
-[[excuse]]
 id = "forwarder-read-get-logic-ref"
 pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/erc20_forwarder.rs ↔ anomapay-spl-token-forwarder/crates/client/idls/spl_token_forwarder.json"
 key = "fn get_logic_ref"
