@@ -7,39 +7,39 @@
 name = "pa-evm"
 side = "evm"
 url = "https://github.com/anoma/pa-evm"
-commit = "bbf86068a63db37899be91d78a942e384e5ebf6f"
+commit = "af9eaa477fafc13e675ad411541742eddaaae078"
 forge = { version = "1.8.5", sha256 = { linux_amd64 = "6c66ffcc55fa4249197721baa3098bc208014ea1d8aa04b2ed50ac6bccffb226", darwin_arm64 = "56049728e25e44a61c7f2e49438023b0890cb45850ffcb7c882f90cd998baf83" } }
 
 [[repository]]
 name = "anomapay-erc20-forwarder"
 side = "evm"
 url = "https://github.com/anoma/anomapay-erc20-forwarder"
-commit = "d1877531eb2932e9180f899f4a998253809db46f"
+commit = "6a064804a9fb3615da4a88b4d7502aec5e284347"
 forge = { version = "1.8.5", sha256 = { linux_amd64 = "6c66ffcc55fa4249197721baa3098bc208014ea1d8aa04b2ed50ac6bccffb226", darwin_arm64 = "56049728e25e44a61c7f2e49438023b0890cb45850ffcb7c882f90cd998baf83" } }
 
 [[repository]]
 name = "forwarder-bases"
 side = "evm"
 url = "https://github.com/anoma/forwarder-bases"
-commit = "96dc9ce928ec5d1789f0314acba110a170aa992c"
+commit = "15940de384c4ac68335e3e899631b6a83e004aeb"
 forge = { version = "1.8.5", sha256 = { linux_amd64 = "6c66ffcc55fa4249197721baa3098bc208014ea1d8aa04b2ed50ac6bccffb226", darwin_arm64 = "56049728e25e44a61c7f2e49438023b0890cb45850ffcb7c882f90cd998baf83" } }
 
 [[repository]]
 name = "anoma-pa-solana-client"
 side = "solana"
 url = "https://github.com/anoma/anoma-pa-solana-client"
-commit = "005344f3698df2366f080f8aa3280366bce612df"
+commit = "6b2a2be738e2334b768e5686d2bfdadebc136028"
 
 [[repository]]
 name = "solana-protocol-adapter"
 side = "solana"
 url = "https://github.com/anoma/solana-protocol-adapter"
-commit = "7d293f9a62b6d28ffcebcd6a6f90c6aae6d26de5"
+commit = "2d29bf4cc4cd0b01a5e92cc2e6f295de8f213df0"
 build_env = "solana-pa-prototype/env/localnet.env"
 
 [[repository]]
 name = "anomapay-spl-token-forwarder"
 side = "solana"
 url = "https://github.com/anoma/anomapay-spl-token-forwarder"
-commit = "9cc9919b1ee95823852810b52597b5c5bec4a665"
+commit = "0832f1b462e3cfb473d1287c3804b3d4f2b85169"
 build_env = "env/localnet.env"

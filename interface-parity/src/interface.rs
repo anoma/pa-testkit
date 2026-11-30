@@ -150,7 +150,7 @@ fn abi_type(param: &Value, s: &mut Surface) -> anyhow::Result<String> {
             .context("a tuple parameter's internalType names its struct")?
             .to_owned();
         let fields = abi_params(param, "components", s)?;
-        s.insert(format!("type {name}"), fields_value(&fields));
+        s.insert_once(format!("type {name}"), fields_value(&fields));
         return Ok(name);
     }
     if let Some(name) = internal.strip_prefix("enum ") {
@@ -513,6 +513,40 @@ mod tests {
         assert_eq!(
             got,
             vec![("event ResourcePayload", Outcome::Match)],
+            "{lines:#?}"
+        );
+    }
+
+    /// A struct is one type wherever the ABI uses it: a function taking it
+    /// in two parameters records its definition once, so it matches the
+    /// IDL's one definition.
+    #[test]
+    fn a_struct_used_twice_is_one_type() {
+        let blob = json!({"name": "b", "type": "tuple", "internalType": "struct I.Blob",
+                          "components": [{"name": "data", "type": "bytes", "internalType": "bytes"}]});
+        let abi = json!([
+            {"type": "function", "name": "put", "stateMutability": "nonpayable",
+             "inputs": [blob.clone(), blob], "outputs": []}
+        ]);
+        let idl = json!({
+            "instructions": [{"name": "put", "discriminator": [1], "accounts": [],
+                              "args": [{"name": "b", "type": {"defined": {"name": "Blob"}}},
+                                       {"name": "b", "type": {"defined": {"name": "Blob"}}}]}],
+            "types": [{"name": "Blob", "type": {"kind": "struct",
+                       "fields": [{"name": "data", "type": "bytes"}]}}]
+        });
+        let lines = compare(
+            "E ↔ S",
+            &abi_surface(&abi).unwrap(),
+            &idl_surface(&idl).unwrap(),
+        );
+        let got: Vec<(&str, Outcome)> = lines
+            .iter()
+            .map(|l| (l.key.as_str(), l.outcome()))
+            .collect();
+        assert_eq!(
+            got,
+            vec![("fn put", Outcome::Match), ("type Blob", Outcome::Match)],
             "{lines:#?}"
         );
     }
