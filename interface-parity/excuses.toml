@@ -752,3 +752,83 @@ key = "error InvalidNonce"
 evm = []
 solana = ["error"]
 reason = "anoma/dos-pm#154: the wrap's nonce is used. It has the name of Permit2's error, which the EVM forwarder's ABI does not list because Permit2 is another contract."
+
+[[excuse]]
+id = "forwarder-error-wrong-token-account-mint"
+pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/erc20_forwarder.rs ↔ anomapay-spl-token-forwarder/crates/client/idls/spl_token_forwarder.json"
+key = "error WrongTokenAccountMint"
+evm = []
+solana = ["error"]
+reason = "anoma/dos-pm#154: a token account the submitter passed does not hold the token the transfer names. On EVM the token's contract keeps every balance, and a transfer passes no accounts."
+
+[[excuse]]
+id = "forwarder-error-wrong-token-account-owner"
+pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/erc20_forwarder.rs ↔ anomapay-spl-token-forwarder/crates/client/idls/spl_token_forwarder.json"
+key = "error WrongTokenAccountOwner"
+evm = []
+solana = ["error"]
+reason = "anoma/dos-pm#154: a token account the submitter passed belongs to another party than the transfer names. On EVM the token's contract keeps every balance, and a transfer passes no accounts."
+
+[[excuse]]
+id = "forwarder-error-insufficient-remaining-accounts"
+pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/erc20_forwarder.rs ↔ anomapay-spl-token-forwarder/crates/client/idls/spl_token_forwarder.json"
+key = "error InsufficientRemainingAccounts"
+evm = []
+solana = ["error"]
+reason = "anoma/dos-pm#154: the submitter passed fewer accounts than the operation reads. An EVM call passes no accounts."
+
+[[excuse]]
+id = "forwarder-error-unknown-operation"
+pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/erc20_forwarder.rs ↔ anomapay-spl-token-forwarder/crates/client/idls/spl_token_forwarder.json"
+key = "error UnknownOperation"
+evm = []
+solana = ["error"]
+reason = "anoma/dos-pm#154: the input's first byte names no operation of the build. On EVM the ABI decoder refuses an unknown `CallType` without an error of the contract."
+
+[[excuse]]
+id = "forwarder-error-safe-erc20-failed-operation"
+pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/erc20_forwarder.rs ↔ anomapay-spl-token-forwarder/crates/client/idls/spl_token_forwarder.json"
+key = "error SafeERC20FailedOperation"
+evm = ["error"]
+solana = []
+reason = "anoma/dos-pm#154: a token's contract reported a failed transfer. Solana has one token program, and its failure ends the transaction."
+
+[[excuse]]
+id = "emergency-forwarder-error-wrong-token-account-mint"
+pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/emergency_migrating_erc20_forwarder.rs ↔ anomapay-spl-token-forwarder/crates/client/idls/emergency_migrating_spl_token_forwarder.json"
+key = "error WrongTokenAccountMint"
+evm = []
+solana = ["error"]
+reason = "anoma/dos-pm#154: a token account the submitter passed does not hold the token the transfer names. On EVM the token's contract keeps every balance, and a transfer passes no accounts."
+
+[[excuse]]
+id = "emergency-forwarder-error-wrong-token-account-owner"
+pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/emergency_migrating_erc20_forwarder.rs ↔ anomapay-spl-token-forwarder/crates/client/idls/emergency_migrating_spl_token_forwarder.json"
+key = "error WrongTokenAccountOwner"
+evm = []
+solana = ["error"]
+reason = "anoma/dos-pm#154: a token account the submitter passed belongs to another party than the transfer names. On EVM the token's contract keeps every balance, and a transfer passes no accounts."
+
+[[excuse]]
+id = "emergency-forwarder-error-insufficient-remaining-accounts"
+pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/emergency_migrating_erc20_forwarder.rs ↔ anomapay-spl-token-forwarder/crates/client/idls/emergency_migrating_spl_token_forwarder.json"
+key = "error InsufficientRemainingAccounts"
+evm = []
+solana = ["error"]
+reason = "anoma/dos-pm#154: the submitter passed fewer accounts than the operation reads. An EVM call passes no accounts."
+
+[[excuse]]
+id = "emergency-forwarder-error-unknown-operation"
+pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/emergency_migrating_erc20_forwarder.rs ↔ anomapay-spl-token-forwarder/crates/client/idls/emergency_migrating_spl_token_forwarder.json"
+key = "error UnknownOperation"
+evm = []
+solana = ["error"]
+reason = "anoma/dos-pm#154: the input's first byte names no operation of the build. On EVM the ABI decoder refuses an unknown `CallType` without an error of the contract."
+
+[[excuse]]
+id = "emergency-forwarder-error-safe-erc20-failed-operation"
+pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/emergency_migrating_erc20_forwarder.rs ↔ anomapay-spl-token-forwarder/crates/client/idls/emergency_migrating_spl_token_forwarder.json"
+key = "error SafeERC20FailedOperation"
+evm = ["error"]
+solana = []
+reason = "anoma/dos-pm#154: a token's contract reported a failed transfer. Solana has one token program, and its failure ends the transaction."
