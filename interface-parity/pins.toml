@@ -28,18 +28,18 @@ forge = { version = "1.8.5", sha256 = { linux_amd64 = "6c66ffcc55fa4249197721baa
 name = "anoma-pa-solana-client"
 side = "solana"
 url = "https://github.com/anoma/anoma-pa-solana-client"
-commit = "b67b2af42bd606dbdf159746e3afefc00411356a"
+commit = "7e0fbf21232f32bd48fa2f40091be1e446ec47d5"
 
 [[repository]]
 name = "solana-protocol-adapter"
 side = "solana"
 url = "https://github.com/anoma/solana-protocol-adapter"
-commit = "828896d91bcdce246f5433c1e69f13b00de6ee93"
+commit = "17aa590ecbaf0ada11aa754f0d20e27b95f0db7e"
 build_env = "solana-pa-prototype/env/localnet.env"
 
 [[repository]]
 name = "anomapay-spl-token-forwarder"
 side = "solana"
 url = "https://github.com/anoma/anomapay-spl-token-forwarder"
-commit = "58cd46b3087a8ef4753c68a1f9881f4f46f97be5"
+commit = "026a83bdf9863cf5afc3dc18f79f892fe0d28fa5"
 build_env = "env/localnet.env"
