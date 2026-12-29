@@ -560,3 +560,99 @@ key = "error NotInitializing"
 evm = ["error"]
 solana = []
 reason = "anoma/dos-pm#155: OpenZeppelin's guard on an initializer of a base contract. A Solana program inherits none."
+
+[[excuse]]
+id = "forwarder-init-nonce-bitmap"
+pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/erc20_forwarder.rs ↔ anomapay-spl-token-forwarder/crates/client/idls/spl_token_forwarder.json"
+key = "fn init_nonce_bitmap"
+evm = []
+solana = ["(user: address, word_index: u64)"]
+reason = "anoma/dos-pm#89: creates the account that records 256 of a user's wrap nonces, paid by its signer. EVM storage needs no account, and Permit2 records the nonces. The adapter passes no signature on to a forwarder, so a wrap cannot pay for the account itself."
+
+[[excuse]]
+id = "forwarder-account-nonce-bitmap"
+pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/erc20_forwarder.rs ↔ anomapay-spl-token-forwarder/crates/client/idls/spl_token_forwarder.json"
+key = "account NonceBitmap"
+evm = []
+solana = ["(bits: bytes32, bump: u8)"]
+reason = "anoma/dos-pm#89: records which of a user's wrap nonces are used, as Permit2's `nonceBitmap` does on EVM. Solana keeps it in an account of the forwarder."
+
+[[excuse]]
+id = "forwarder-error-nonce-bitmap-missing"
+pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/erc20_forwarder.rs ↔ anomapay-spl-token-forwarder/crates/client/idls/spl_token_forwarder.json"
+key = "error NonceBitmapMissing"
+evm = []
+solana = ["error"]
+reason = "anoma/dos-pm#154: the account that records a wrap's nonce was not created. EVM storage always reads, as zero until written."
+
+[[excuse]]
+id = "forwarder-error-invalid-nonce-bitmap-pda"
+pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/erc20_forwarder.rs ↔ anomapay-spl-token-forwarder/crates/client/idls/spl_token_forwarder.json"
+key = "error InvalidNonceBitmapPda"
+evm = []
+solana = ["error"]
+reason = "anoma/dos-pm#154: the account passed for a wrap's nonce belongs to another user or word. A Solana submitter chooses the accounts it passes, and EVM storage has a fixed place."
+
+[[excuse]]
+id = "emergency-forwarder-init-nonce-bitmap"
+pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/emergency_migrating_erc20_forwarder.rs ↔ anomapay-spl-token-forwarder/crates/client/idls/emergency_migrating_spl_token_forwarder.json"
+key = "fn init_nonce_bitmap"
+evm = []
+solana = ["(user: address, word_index: u64)"]
+reason = "anoma/dos-pm#89: creates the account that records 256 of a user's wrap nonces, paid by its signer. EVM storage needs no account, and Permit2 records the nonces. The adapter passes no signature on to a forwarder, so a wrap cannot pay for the account itself."
+
+[[excuse]]
+id = "emergency-forwarder-account-nonce-bitmap"
+pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/emergency_migrating_erc20_forwarder.rs ↔ anomapay-spl-token-forwarder/crates/client/idls/emergency_migrating_spl_token_forwarder.json"
+key = "account NonceBitmap"
+evm = []
+solana = ["(bits: bytes32, bump: u8)"]
+reason = "anoma/dos-pm#89: records which of a user's wrap nonces are used, as Permit2's `nonceBitmap` does on EVM. Solana keeps it in an account of the forwarder."
+
+[[excuse]]
+id = "emergency-forwarder-error-nonce-bitmap-missing"
+pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/emergency_migrating_erc20_forwarder.rs ↔ anomapay-spl-token-forwarder/crates/client/idls/emergency_migrating_spl_token_forwarder.json"
+key = "error NonceBitmapMissing"
+evm = []
+solana = ["error"]
+reason = "anoma/dos-pm#154: the account that records a wrap's nonce was not created. EVM storage always reads, as zero until written."
+
+[[excuse]]
+id = "emergency-forwarder-error-invalid-nonce-bitmap-pda"
+pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/emergency_migrating_erc20_forwarder.rs ↔ anomapay-spl-token-forwarder/crates/client/idls/emergency_migrating_spl_token_forwarder.json"
+key = "error InvalidNonceBitmapPda"
+evm = []
+solana = ["error"]
+reason = "anoma/dos-pm#154: the account passed for a wrap's nonce belongs to another user or word. A Solana submitter chooses the accounts it passes, and EVM storage has a fixed place."
+
+[[excuse]]
+id = "emergency-forwarder-init-migration-record"
+pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/emergency_migrating_erc20_forwarder.rs ↔ anomapay-spl-token-forwarder/crates/client/idls/emergency_migrating_spl_token_forwarder.json"
+key = "fn init_migration_record"
+evm = []
+solana = ["(nullifier: bytes32)"]
+reason = "anoma/dos-pm#89: creates the account that marks a resource as migrated, paid by its signer. EVM storage needs no account. The adapter passes no signature on to a forwarder, so a migration cannot pay for the account itself."
+
+[[excuse]]
+id = "emergency-forwarder-account-migration-record"
+pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/emergency_migrating_erc20_forwarder.rs ↔ anomapay-spl-token-forwarder/crates/client/idls/emergency_migrating_spl_token_forwarder.json"
+key = "account MigrationRecord"
+evm = []
+solana = ["(migrated: bool, bump: u8)"]
+reason = "anoma/dos-pm#89: marks a resource as migrated, as the EVM forwarder's storage does. Solana keeps it in an account of the forwarder."
+
+[[excuse]]
+id = "emergency-forwarder-error-migration-record-missing"
+pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/emergency_migrating_erc20_forwarder.rs ↔ anomapay-spl-token-forwarder/crates/client/idls/emergency_migrating_spl_token_forwarder.json"
+key = "error MigrationRecordMissing"
+evm = []
+solana = ["error"]
+reason = "anoma/dos-pm#154: the account that marks a resource as migrated was not created. EVM storage always reads, as zero until written."
+
+[[excuse]]
+id = "emergency-forwarder-error-invalid-migration-record-pda"
+pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/emergency_migrating_erc20_forwarder.rs ↔ anomapay-spl-token-forwarder/crates/client/idls/emergency_migrating_spl_token_forwarder.json"
+key = "error InvalidMigrationRecordPda"
+evm = []
+solana = ["error"]
+reason = "anoma/dos-pm#154: the account passed for a resource's migration belongs to another resource. A Solana submitter chooses the accounts it passes, and EVM storage has a fixed place."
