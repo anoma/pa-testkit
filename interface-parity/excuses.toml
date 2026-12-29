@@ -1503,7 +1503,7 @@ pair = "pa-evm/crates/bindings/src/generated/protocol_adapter.rs ↔ solana-prot
 key = "error InvalidProof"
 evm = []
 solana = ["error"]
-reason = "anoma/dos-pm#153: the aggregation proof's seal does not decode, or its points are not canonical. On EVM the RISC Zero verifier, another contract, refuses such a proof with its own error."
+reason = "anoma/dos-pm#153: the aggregation proof's seal does not decode, or its points are not canonical. On EVM the RISC Zero verifier, another contract, refuses such a proof."
 
 [[excuse]]
 id = "adapter-error-invalid-transaction-data"
