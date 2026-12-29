@@ -656,3 +656,99 @@ key = "error InvalidMigrationRecordPda"
 evm = []
 solana = ["error"]
 reason = "anoma/dos-pm#154: the account passed for a resource's migration belongs to another resource. A Solana submitter chooses the accounts it passes, and EVM storage has a fixed place."
+
+[[excuse]]
+id = "forwarder-error-ed25519-instruction-not-found"
+pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/erc20_forwarder.rs ↔ anomapay-spl-token-forwarder/crates/client/idls/spl_token_forwarder.json"
+key = "error Ed25519InstructionNotFound"
+evm = []
+solana = ["error"]
+reason = "anoma/dos-pm#154: the transaction has no instruction at the index a wrap names for its signature check. A Solana program cannot call the Ed25519 program, so the check is another instruction of the transaction. On EVM, Permit2 checks the signature."
+
+[[excuse]]
+id = "forwarder-error-invalid-ed25519-instruction"
+pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/erc20_forwarder.rs ↔ anomapay-spl-token-forwarder/crates/client/idls/spl_token_forwarder.json"
+key = "error InvalidEd25519Instruction"
+evm = []
+solana = ["error"]
+reason = "anoma/dos-pm#154: the instruction a wrap names is not a well-formed Ed25519 check. On EVM, Permit2 checks the signature in the call the forwarder makes."
+
+[[excuse]]
+id = "forwarder-error-ed25519-pubkey-mismatch"
+pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/erc20_forwarder.rs ↔ anomapay-spl-token-forwarder/crates/client/idls/spl_token_forwarder.json"
+key = "error Ed25519PubkeyMismatch"
+evm = []
+solana = ["error"]
+reason = "anoma/dos-pm#154: the Ed25519 check covers another key than the user's. On EVM, Permit2 recovers the signer and refuses another."
+
+[[excuse]]
+id = "forwarder-error-ed25519-message-mismatch"
+pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/erc20_forwarder.rs ↔ anomapay-spl-token-forwarder/crates/client/idls/spl_token_forwarder.json"
+key = "error Ed25519MessageMismatch"
+evm = []
+solana = ["error"]
+reason = "anoma/dos-pm#154: the Ed25519 check covers another message than the wrap's. On EVM, Permit2 builds the message itself."
+
+[[excuse]]
+id = "forwarder-error-signature-expired"
+pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/erc20_forwarder.rs ↔ anomapay-spl-token-forwarder/crates/client/idls/spl_token_forwarder.json"
+key = "error SignatureExpired"
+evm = []
+solana = ["error"]
+reason = "anoma/dos-pm#154: the wrap's deadline has passed. It has the name of Permit2's error, which the EVM forwarder's ABI does not list because Permit2 is another contract."
+
+[[excuse]]
+id = "forwarder-error-invalid-nonce"
+pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/erc20_forwarder.rs ↔ anomapay-spl-token-forwarder/crates/client/idls/spl_token_forwarder.json"
+key = "error InvalidNonce"
+evm = []
+solana = ["error"]
+reason = "anoma/dos-pm#154: the wrap's nonce is used. It has the name of Permit2's error, which the EVM forwarder's ABI does not list because Permit2 is another contract."
+
+[[excuse]]
+id = "emergency-forwarder-error-ed25519-instruction-not-found"
+pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/emergency_migrating_erc20_forwarder.rs ↔ anomapay-spl-token-forwarder/crates/client/idls/emergency_migrating_spl_token_forwarder.json"
+key = "error Ed25519InstructionNotFound"
+evm = []
+solana = ["error"]
+reason = "anoma/dos-pm#154: the transaction has no instruction at the index a wrap names for its signature check. A Solana program cannot call the Ed25519 program, so the check is another instruction of the transaction. On EVM, Permit2 checks the signature."
+
+[[excuse]]
+id = "emergency-forwarder-error-invalid-ed25519-instruction"
+pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/emergency_migrating_erc20_forwarder.rs ↔ anomapay-spl-token-forwarder/crates/client/idls/emergency_migrating_spl_token_forwarder.json"
+key = "error InvalidEd25519Instruction"
+evm = []
+solana = ["error"]
+reason = "anoma/dos-pm#154: the instruction a wrap names is not a well-formed Ed25519 check. On EVM, Permit2 checks the signature in the call the forwarder makes."
+
+[[excuse]]
+id = "emergency-forwarder-error-ed25519-pubkey-mismatch"
+pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/emergency_migrating_erc20_forwarder.rs ↔ anomapay-spl-token-forwarder/crates/client/idls/emergency_migrating_spl_token_forwarder.json"
+key = "error Ed25519PubkeyMismatch"
+evm = []
+solana = ["error"]
+reason = "anoma/dos-pm#154: the Ed25519 check covers another key than the user's. On EVM, Permit2 recovers the signer and refuses another."
+
+[[excuse]]
+id = "emergency-forwarder-error-ed25519-message-mismatch"
+pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/emergency_migrating_erc20_forwarder.rs ↔ anomapay-spl-token-forwarder/crates/client/idls/emergency_migrating_spl_token_forwarder.json"
+key = "error Ed25519MessageMismatch"
+evm = []
+solana = ["error"]
+reason = "anoma/dos-pm#154: the Ed25519 check covers another message than the wrap's. On EVM, Permit2 builds the message itself."
+
+[[excuse]]
+id = "emergency-forwarder-error-signature-expired"
+pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/emergency_migrating_erc20_forwarder.rs ↔ anomapay-spl-token-forwarder/crates/client/idls/emergency_migrating_spl_token_forwarder.json"
+key = "error SignatureExpired"
+evm = []
+solana = ["error"]
+reason = "anoma/dos-pm#154: the wrap's deadline has passed. It has the name of Permit2's error, which the EVM forwarder's ABI does not list because Permit2 is another contract."
+
+[[excuse]]
+id = "emergency-forwarder-error-invalid-nonce"
+pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/emergency_migrating_erc20_forwarder.rs ↔ anomapay-spl-token-forwarder/crates/client/idls/emergency_migrating_spl_token_forwarder.json"
+key = "error InvalidNonce"
+evm = []
+solana = ["error"]
+reason = "anoma/dos-pm#154: the wrap's nonce is used. It has the name of Permit2's error, which the EVM forwarder's ABI does not list because Permit2 is another contract."
