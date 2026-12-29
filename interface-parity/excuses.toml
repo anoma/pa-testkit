@@ -1799,4 +1799,4 @@ pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/erc20_forwarder.r
 key = "fn reinitialize"
 evm = []
 solana = ["(logic_ref: bytes32)"]
-reason = "anoma/dos-pm#154: the owner's change of the logic ref after an upgrade. It runs only when a build raises `CONFIG_VERSION`. An EVM release that needs it adds such a function."
+reason = "anoma/dos-pm#155: the owner's change of the logic ref after an upgrade. It runs only when a build raises `CONFIG_VERSION`. An EVM release that needs it adds such a function."
