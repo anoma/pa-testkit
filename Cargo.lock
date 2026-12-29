@@ -250,9 +250,9 @@ dependencies = [
 
 [[package]]
 name = "anoma-rm-core"
-version = "2.0.0-rc.8.2"
+version = "2.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "36ba9c592504514b685e3e92c802af7f3108f3d6b9b8868ddbc20c8d6e54325c"
+checksum = "e405ff7defb1ddca1031338707935ae179bfa303c08c4d485cfa41c51ce966aa"
 dependencies = [
  "bincode",
  "bytemuck",
@@ -264,9 +264,9 @@ dependencies = [
 
 [[package]]
 name = "anoma-rm-risc0"
-version = "2.0.0-rc.8.2"
+version = "2.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f6ac294be40197650b1e78609e876642ebb364427287d59a9cf1bfac8abf016a"
+checksum = "77ac8d29f716c2d0979a0e5adf188f87868088678c6854b742a104630876f083"
 dependencies = [
  "alloy-primitives",
  "alloy-sol-types",
@@ -287,9 +287,9 @@ dependencies = [
 
 [[package]]
 name = "anoma-rm-risc0-gadgets"
-version = "2.0.0-rc.8.2"
+version = "2.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a0b2dd20e28b4e0956f719148721deb63e87c7791496f466fe892bb74fdba9d9"
+checksum = "34d4e9b229efc853831ebfdd7226a558a0d440d785c55033f3061a28eb5f37b1"
 dependencies = [
  "aes-gcm",
  "alloy-primitives",
@@ -3994,7 +3994,7 @@ dependencies = [
  "risc0-zkos-v1compat",
  "risc0-zkp",
  "risc0-zkvm-platform",
- "rzup 0.6.1",
+ "rzup",
  "semver 1.0.28",
  "serde",
  "serde_json",
@@ -4192,7 +4192,7 @@ dependencies = [
  "risc0-binfmt",
  "risc0-core",
  "risc0-zkp",
- "rzup 0.6.1",
+ "rzup",
  "serde",
  "serde_json",
  "tempfile",
@@ -4253,9 +4253,9 @@ dependencies = [
 
 [[package]]
 name = "risc0-zkvm"
-version = "3.1.0"
+version = "3.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e204f853cb4e40174b1c1fb697cbc79fbd443595311e2d68c33a6a7be7ba6351"
+checksum = "4be6cce26f6f4b2513dcfb3a682a56d2104fc184e161ba56680dce11476facb9"
 dependencies = [
  "addr2line",
  "anyhow",
@@ -4291,7 +4291,7 @@ dependencies = [
  "risc0-zkvm-platform",
  "rrs-lib",
  "rustc-demangle",
- "rzup 0.5.2",
+ "rzup",
  "semver 1.0.28",
  "serde",
  "sha2 0.10.9",
@@ -4521,25 +4521,6 @@ name = "ryu"
 version = "1.0.23"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9774ba4a74de5f7b1c1451ed6cd5285a32eddb5cccb8cc655a4e50009e06477f"
-
-[[package]]
-name = "rzup"
-version = "0.5.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "96909a7ea8fdf7e18da727d7facbc43eea8a4f77635e7ec75a69794dede16fb6"
-dependencies = [
- "hex",
- "rsa",
- "semver 1.0.28",
- "serde",
- "serde_with",
- "sha2 0.10.9",
- "strum",
- "tempfile",
- "thiserror",
- "toml 0.8.23",
- "yaml-rust2",
-]
 
 [[package]]
 name = "rzup"
