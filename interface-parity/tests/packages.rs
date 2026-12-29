@@ -42,7 +42,7 @@ fn a_workspace_member_is_found_once_under_a_root_path_with_dot_dot() {
 }
 
 #[test]
-fn cargo_metadata_items_cover_name_version_and_features() {
+fn cargo_metadata_items_cover_name_and_features() {
     let (packages, _) = discover("evm", &checkout("evm-repo"));
     let Kind::Cargo(meta) = &packages[0].kind else {
         panic!("{:?} is not a Cargo package", packages[0].id);
@@ -54,7 +54,6 @@ fn cargo_metadata_items_cover_name_version_and_features() {
         .collect();
     for expected in [
         r#"package name = ["evm-bindings"]"#,
-        r#"package version = ["1.0.0"]"#,
         r#"package feature extra = ["[]"]"#,
     ] {
         assert!(

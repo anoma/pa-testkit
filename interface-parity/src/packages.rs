@@ -163,11 +163,11 @@ pub fn discover(repo: &str, root: &Path) -> (Vec<Package>, Vec<Failure>) {
     (packages.into_values().collect(), failures)
 }
 
-/// Name, version, features and dependency requirements of a Cargo package.
+/// Name, features and dependency requirements of a Cargo package. Its version
+/// says how often it was released, not what it offers.
 pub fn cargo_metadata_surface(pkg: &cargo_metadata::Package) -> Surface {
     let mut s = Surface::default();
     s.insert("package name", pkg.name.as_str());
-    s.insert("package version", pkg.version.to_string());
     for (feature, enables) in &pkg.features {
         // The dependencies a feature turns on differ by chain, as
         // dependencies do; the features it turns on are its shape.
