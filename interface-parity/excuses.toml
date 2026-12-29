@@ -1784,3 +1784,19 @@ key = "package"
 evm = []
 solana = ["published"]
 reason = "anoma/dos-pm#161: the program's crate, from which forwarders take its types. EVM contracts share Solidity sources instead."
+
+[[excuse]]
+id = "adapter-error-tree-max-depth-reached"
+pair = "pa-evm/crates/bindings/src/generated/protocol_adapter.rs ↔ solana-protocol-adapter/solana-pa-prototype/idl/protocol_adapter.json"
+key = "error TreeMaxDepthReached"
+evm = []
+solana = ["error"]
+reason = "anoma/dos-pm#153: the commitment tree is full at 2^32 leaves, which bounds the size of the state account. An owner upgrade can raise the limit. The EVM tree has no fixed limit."
+
+[[excuse]]
+id = "forwarder-fn-reinitialize"
+pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/erc20_forwarder.rs ↔ anomapay-spl-token-forwarder/crates/client/idls/spl_token_forwarder.json"
+key = "fn reinitialize"
+evm = []
+solana = ["(logic_ref: bytes32)"]
+reason = "anoma/dos-pm#154: the owner's change of the logic ref after an upgrade. It runs only when a build raises `CONFIG_VERSION`. An EVM release that needs it adds such a function."
