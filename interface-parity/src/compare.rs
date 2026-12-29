@@ -129,6 +129,20 @@ impl Line {
     fn one_sided(&self) -> bool {
         matches!(self.outcome(), Outcome::OnlyEvm | Outcome::OnlySolana)
     }
+
+    /// Whether the line holds what must differ between two chains, so it says
+    /// nothing about parity: a value in a `deployments.json` record, or a
+    /// dependency only one side has. A dependency of both sides still
+    /// compares, so a shared crate's version cannot fall behind unseen, and
+    /// so does the record file's presence.
+    pub fn chain_specific(&self) -> bool {
+        let record = self
+            .key
+            .strip_prefix("file ")
+            .and_then(|file| file.split_once('#'))
+            .is_some_and(|(path, _)| path.rsplit('/').next() == Some("deployments.json"));
+        record || (self.key.starts_with("package dependency ") && self.one_sided())
+    }
 }
 
 /// One line per key found on either side.
@@ -212,6 +226,37 @@ mod tests {
             s.insert(*k, *v);
         }
         s
+    }
+
+    #[test]
+    fn deployment_values_and_one_sided_dependencies_are_chain_specific() {
+        let evm = surface(&[
+            ("file deployments.json", "present"),
+            ("file deployments.json#/staging/0/chainId", "1"),
+            ("file other.json#/chainId", "1"),
+            ("package dependency alloy normal", "req=^2"),
+            ("package dependency arm normal", "req=^2.1"),
+        ]);
+        let solana = surface(&[
+            ("file deployments.json", "present"),
+            ("file deployments.json#/staging/0/chainId", "\"solana\""),
+            ("package dependency anchor-lang normal", "req=^1"),
+            ("package dependency arm normal", "req=^2.0"),
+        ]);
+        let lines = compare("E ↔ S", &evm, &solana);
+        let found: Vec<(&str, Outcome)> = lines
+            .iter()
+            .filter(|l| !l.chain_specific())
+            .map(|l| (l.key.as_str(), l.outcome()))
+            .collect();
+        assert_eq!(
+            found,
+            [
+                ("file deployments.json", Outcome::Match),
+                ("file other.json#/chainId", Outcome::OnlyEvm),
+                ("package dependency arm normal", Outcome::Differs),
+            ]
+        );
     }
 
     #[test]

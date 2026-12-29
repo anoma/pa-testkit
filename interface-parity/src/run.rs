@@ -184,7 +184,8 @@ fn compare_interface(
     Ok(())
 }
 
-/// Compares each pair, then lists each entry in no pair as one line keyed
+/// Compares each pair, leaving out what must differ between two chains
+/// ([`Line::chain_specific`]), then lists each entry in no pair as one line keyed
 /// `subject`: everything it publishes is on its side only, and the line
 /// counts it. A name may sit in several pairs. Pairs whose either side failed
 /// to extract add no lines; the failure itself is in the report.
@@ -209,7 +210,11 @@ fn compare_all(
         }
         let label = format!("{} ↔ {}", pair.evm, pair.solana);
         if let (Some(evm), Some(solana)) = (&surfaces[&pair.evm].1, &surfaces[&pair.solana].1) {
-            lines.extend(compare(&label, evm, solana));
+            lines.extend(
+                compare(&label, evm, solana)
+                    .into_iter()
+                    .filter(|line| !line.chain_specific()),
+            );
         }
         labels.push(label);
     }
