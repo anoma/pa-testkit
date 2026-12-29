@@ -1479,7 +1479,7 @@ pair = "pa-evm/crates/bindings/src/generated/protocol_adapter.rs ↔ solana-prot
 key = "account TxDataAccount"
 evm = []
 solana = ["(bump: u8, authority: address, written_len: u32, payload: bytes)"]
-reason = "anoma/dos-pm#150: a transaction uploaded in parts, because a Solana transaction is too small for most settlements. An EVM call carries it whole."
+reason = "anoma/dos-pm#150: a transaction uploaded in parts, for settlements too large for one Solana transaction. An EVM call carries it whole."
 
 [[excuse]]
 id = "adapter-error-forwarder-program-mismatch"
@@ -1607,7 +1607,7 @@ pair = "pa-evm/crates/bindings/src/generated/protocol_adapter.rs ↔ solana-prot
 key = "fn execute_from_txdata"
 evm = []
 solana = ["(upload_id: u64)"]
-reason = "anoma/dos-pm#150: `execute` for a transaction uploaded in parts, because a Solana transaction is too small for most settlements. An EVM call carries it whole."
+reason = "anoma/dos-pm#150: `execute` for a transaction uploaded in parts, for settlements too large for one Solana transaction. An EVM call carries it whole."
 
 [[excuse]]
 id = "adapter-fn-get-implementation"
