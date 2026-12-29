@@ -128,13 +128,32 @@ impl Line {
         matches!(self.outcome(), Outcome::OnlyEvm | Outcome::OnlySolana)
     }
 
-    /// Whether the line is a dependency of a kind (normal, dev or build)
-    /// that only one side has: two chains need different crates, so it says
-    /// nothing about parity. One both sides have still compares, so a shared
-    /// crate's version cannot fall behind unseen.
-    pub fn one_sided_dependency(&self) -> bool {
-        self.key.starts_with("package dependency ") && self.one_sided()
+    /// Whether a line of [`fold`]ed ones says nothing about parity:
+    /// - a dependency of a kind (normal, dev or build) that only one side
+    ///   has, since two chains need different crates;
+    /// - a dependency whose version requirements differ only in how exactly
+    ///   they are written (`^2` and `^2.0.21`). A shared crate that falls
+    ///   behind (`^2.0.0` and `^2.1.0`) still compares;
+    /// - a shipped file only one side has, with the values folded into it.
+    pub fn left_out(&self) -> bool {
+        if self.key.starts_with("package dependency ") {
+            return match self.outcome() {
+                Outcome::Match => false,
+                Outcome::OnlyEvm | Outcome::OnlySolana => true,
+                Outcome::Differs => {
+                    self.evm.len() == self.solana.len()
+                        && std::iter::zip(&self.evm, &self.solana)
+                            .all(|(evm, solana)| same_as_written(evm, solana))
+                }
+            };
+        }
+        self.key.starts_with("file ") && self.parent.is_none() && self.one_sided()
     }
+}
+
+/// Whether two version requirements agree in every part both write.
+fn same_as_written(a: &str, b: &str) -> bool {
+    std::iter::zip(a.split('.'), b.split('.')).all(|(a, b)| a == b)
 }
 
 /// One line per key found on either side.
@@ -221,27 +240,38 @@ mod tests {
     }
 
     #[test]
-    fn a_dependency_of_both_sides_is_not_one_sided() {
-        let evm = surface(&[
-            ("file other.json#/chainId", "1"),
-            ("package dependency alloy normal", "req=^2"),
-            ("package dependency arm normal", "req=^2.1"),
+    fn what_two_chains_need_not_share_is_left_out() {
+        let mut evm = surface(&[
+            ("file both.json", "present"),
+            ("package dependency alloy normal", "^2"),
+            ("package dependency arm normal", "^2.1.0"),
+            ("package dependency same normal", "^1"),
+            ("package dependency thiserror normal", "^2.0.21"),
         ]);
-        let solana = surface(&[
-            ("package dependency anchor-lang normal", "req=^1"),
-            ("package dependency arm normal", "req=^2.0"),
+        evm.insert("file both.json#/evm", "1");
+        evm.set_parent("file both.json#/evm", "file both.json");
+        let mut solana = surface(&[
+            ("file both.json", "present"),
+            ("file idl.json", "present"),
+            ("package dependency anchor-lang normal", "^1"),
+            ("package dependency arm normal", "^2.0.0"),
+            ("package dependency same normal", "^1"),
+            ("package dependency thiserror normal", "^2"),
         ]);
-        let lines = compare("E ↔ S", &evm, &solana);
-        let found: Vec<(&str, Outcome)> = lines
-            .iter()
-            .filter(|l| !l.one_sided_dependency())
-            .map(|l| (l.key.as_str(), l.outcome()))
+        solana.insert("file idl.json#/name", "x");
+        solana.set_parent("file idl.json#/name", "file idl.json");
+        let kept: Vec<String> = fold(compare("E ↔ S", &evm, &solana))
+            .into_iter()
+            .filter(|l| !l.left_out())
+            .map(|l| format!("{} {:?}", l.key, l.outcome()))
             .collect();
         assert_eq!(
-            found,
+            kept,
             [
-                ("file other.json#/chainId", Outcome::OnlyEvm),
-                ("package dependency arm normal", Outcome::Differs),
+                "file both.json Match",
+                "file both.json#/evm OnlyEvm",
+                "package dependency arm normal Differs",
+                "package dependency same normal Match",
             ]
         );
     }

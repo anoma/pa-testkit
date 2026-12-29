@@ -18,7 +18,7 @@ The test passes when there are no unexcused differences and no stale excuses. Ex
 
 Each item records the item it belongs to: a variant its enum, a field its struct, a method its impl, an impl the type it is on, a module's item the module, an ABI entry its `forge bind` module, a JSON value its file. An item that belongs to something only one side publishes is necessarily on that side only too, so it is not listed: it folds into its outermost ancestor that the same side alone has, reached through such ancestors, and that ancestor's line counts it. An item on the other side, or one that differs, stays.
 
-Two kinds of item must differ between chains, so the comparison leaves them out: the values in a package's `deployments.json` (whether the file is there still compares), and a dependency that only one side has among those of its kind (normal, dev or build). One that both sides have still compares, so a shared crate such as `anoma-rm-risc0` cannot fall behind on one side unseen.
+The comparison leaves out what two chains need not share: a crate's targets (its library name, tests and build script), a shipped file that only one side has, the values in a package's `deployments.json`, and a dependency that only one side has among those of its kind (normal, dev or build). A dependency that both sides have compares by its version requirement, up to the precision both write: `^2` and `^2.0.21` agree, and `^2.0.0` is behind `^2.1.0`. So a shared crate such as `anoma-rm-risc0` cannot fall behind on one side unseen.
 
 An example unexcused line (the item's exact rendering comes from `public-api`):
 

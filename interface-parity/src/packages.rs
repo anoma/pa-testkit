@@ -163,7 +163,7 @@ pub fn discover(repo: &str, root: &Path) -> (Vec<Package>, Vec<Failure>) {
     (packages.into_values().collect(), failures)
 }
 
-/// Name, version, features, targets and dependencies of a Cargo package.
+/// Name, version, features and dependency requirements of a Cargo package.
 pub fn cargo_metadata_surface(pkg: &cargo_metadata::Package) -> Surface {
     let mut s = Surface::default();
     s.insert("package name", pkg.name.as_str());
@@ -171,23 +171,10 @@ pub fn cargo_metadata_surface(pkg: &cargo_metadata::Package) -> Surface {
     for (feature, enables) in &pkg.features {
         s.insert(format!("package feature {feature}"), format!("{enables:?}"));
     }
-    for target in &pkg.targets {
-        let kinds: Vec<String> = target.kind.iter().map(ToString::to_string).collect();
-        s.insert(format!("package target {}", target.name), kinds.join(","));
-    }
     for dep in &pkg.dependencies {
         s.insert(
             format!("package dependency {} {}", dep.name, dep.kind),
-            format!(
-                "req={} optional={} default-features={} features={:?} target={}",
-                dep.req,
-                dep.optional,
-                dep.uses_default_features,
-                dep.features,
-                dep.target
-                    .as_ref()
-                    .map_or_else(|| "any".to_owned(), ToString::to_string)
-            ),
+            dep.req.to_string(),
         );
     }
     s

@@ -134,7 +134,9 @@ pub fn run(inputs: &Path, work: &Path) -> anyhow::Result<Report> {
     for entry in &pairs.interface {
         compare_interface(entry, &pins, work, &mut labels, &mut lines, &mut failures)?;
     }
-    Ok(Report::build(labels, failures, fold(lines), excuses))
+    let mut lines = fold(lines);
+    lines.retain(|line| !line.left_out());
+    Ok(Report::build(labels, failures, lines, excuses))
 }
 
 /// Compares an EVM contract's ABI with a Solana program's IDL, each read from
@@ -184,8 +186,7 @@ fn compare_interface(
     Ok(())
 }
 
-/// Compares each pair, less its [`Line::one_sided_dependency`] lines, then
-/// lists each entry in no pair as one line keyed
+/// Compares each pair, then lists each entry in no pair as one line keyed
 /// `subject`: everything it publishes is on its side only, and the line
 /// counts it. A name may sit in several pairs. Pairs whose either side failed
 /// to extract add no lines; the failure itself is in the report.
@@ -210,11 +211,7 @@ fn compare_all(
         }
         let label = format!("{} ↔ {}", pair.evm, pair.solana);
         if let (Some(evm), Some(solana)) = (&surfaces[&pair.evm].1, &surfaces[&pair.solana].1) {
-            lines.extend(
-                compare(&label, evm, solana)
-                    .into_iter()
-                    .filter(|line| !line.one_sided_dependency()),
-            );
+            lines.extend(compare(&label, evm, solana));
         }
         labels.push(label);
     }
