@@ -832,3 +832,955 @@ key = "error SafeERC20FailedOperation"
 evm = ["error"]
 solana = []
 reason = "anoma/dos-pm#154: a token's contract reported a failed transfer. Solana has one token program, and its failure ends the transaction."
+
+[[excuse]]
+id = "adapter-repository-tag-prefix-v"
+pair = "pa-evm ↔ solana-protocol-adapter"
+key = "tag-prefix v"
+evm = ["present"]
+solana = []
+reason = "anoma/dos-pm#161: pa-evm has early tags without a package prefix. The Solana repository has always tagged its packages separately, as pa-evm does now."
+
+[[excuse]]
+id = "adapter-client-generated-deployment-parameters-module"
+pair = "pa-evm/cargo:anoma-pa-evm-bindings ↔ anoma-pa-solana-client/cargo:anoma-pa-solana-bindings"
+key = "forge bind crate::generated::deployment_parameters module"
+evm = ["DeploymentParameters"]
+solana = []
+reason = "anoma/dos-pm#159: a module that `forge bind` generates from the contracts. Its interface is compared as ABI and IDL, and proxies and Solidity interfaces have no Solana counterpart."
+
+[[excuse]]
+id = "adapter-client-generated-erc1967-proxy-module"
+pair = "pa-evm/cargo:anoma-pa-evm-bindings ↔ anoma-pa-solana-client/cargo:anoma-pa-solana-bindings"
+key = "forge bind crate::generated::erc1967_proxy module"
+evm = ["ERC1967Proxy"]
+solana = []
+reason = "anoma/dos-pm#159: a module that `forge bind` generates from the contracts. Its interface is compared as ABI and IDL, and proxies and Solidity interfaces have no Solana counterpart."
+
+[[excuse]]
+id = "adapter-client-generated-i-commitment-tree-module"
+pair = "pa-evm/cargo:anoma-pa-evm-bindings ↔ anoma-pa-solana-client/cargo:anoma-pa-solana-bindings"
+key = "forge bind crate::generated::i_commitment_tree module"
+evm = ["ICommitmentTree"]
+solana = []
+reason = "anoma/dos-pm#159: a module that `forge bind` generates from the contracts. Its interface is compared as ABI and IDL, and proxies and Solidity interfaces have no Solana counterpart."
+
+[[excuse]]
+id = "adapter-client-generated-i-kind-tree-root-module"
+pair = "pa-evm/cargo:anoma-pa-evm-bindings ↔ anoma-pa-solana-client/cargo:anoma-pa-solana-bindings"
+key = "forge bind crate::generated::i_kind_tree_root module"
+evm = ["IKindTreeRoot"]
+solana = []
+reason = "anoma/dos-pm#159: a module that `forge bind` generates from the contracts. Its interface is compared as ABI and IDL, and proxies and Solidity interfaces have no Solana counterpart."
+
+[[excuse]]
+id = "adapter-client-generated-i-logic-ref-denylist-module"
+pair = "pa-evm/cargo:anoma-pa-evm-bindings ↔ anoma-pa-solana-client/cargo:anoma-pa-solana-bindings"
+key = "forge bind crate::generated::i_logic_ref_denylist module"
+evm = ["ILogicRefDenylist"]
+solana = []
+reason = "anoma/dos-pm#159: a module that `forge bind` generates from the contracts. Its interface is compared as ABI and IDL, and proxies and Solidity interfaces have no Solana counterpart."
+
+[[excuse]]
+id = "adapter-client-generated-i-nullifier-set-module"
+pair = "pa-evm/cargo:anoma-pa-evm-bindings ↔ anoma-pa-solana-client/cargo:anoma-pa-solana-bindings"
+key = "forge bind crate::generated::i_nullifier_set module"
+evm = ["INullifierSet"]
+solana = []
+reason = "anoma/dos-pm#159: a module that `forge bind` generates from the contracts. Its interface is compared as ABI and IDL, and proxies and Solidity interfaces have no Solana counterpart."
+
+[[excuse]]
+id = "adapter-client-generated-i-protocol-adapter-module"
+pair = "pa-evm/cargo:anoma-pa-evm-bindings ↔ anoma-pa-solana-client/cargo:anoma-pa-solana-bindings"
+key = "forge bind crate::generated::i_protocol_adapter module"
+evm = ["IProtocolAdapter"]
+solana = []
+reason = "anoma/dos-pm#159: a module that `forge bind` generates from the contracts. Its interface is compared as ABI and IDL, and proxies and Solidity interfaces have no Solana counterpart."
+
+[[excuse]]
+id = "adapter-client-generated-protocol-adapter-module"
+pair = "pa-evm/cargo:anoma-pa-evm-bindings ↔ anoma-pa-solana-client/cargo:anoma-pa-solana-bindings"
+key = "forge bind crate::generated::protocol_adapter module"
+evm = ["ProtocolAdapter"]
+solana = []
+reason = "anoma/dos-pm#159: a module that `forge bind` generates from the contracts. Its interface is compared as ABI and IDL, and proxies and Solidity interfaces have no Solana counterpart."
+
+[[excuse]]
+id = "adapter-client-package-name"
+pair = "pa-evm/cargo:anoma-pa-evm-bindings ↔ anoma-pa-solana-client/cargo:anoma-pa-solana-bindings"
+key = "package name"
+evm = ["anoma-pa-evm-bindings"]
+solana = ["anoma-pa-solana-bindings"]
+reason = "anoma/dos-pm#147: each crate is named after its chain and, for the forwarder, its token standard."
+
+[[excuse]]
+id = "adapter-client-accounts-mod"
+pair = "pa-evm/cargo:anoma-pa-evm-bindings ↔ anoma-pa-solana-client/cargo:anoma-pa-solana-bindings"
+key = "rust crate::accounts mod"
+evm = []
+solana = ["pub mod crate::accounts"]
+reason = "anoma/dos-pm#158: decodes the program's accounts, whose state a Solana client reads itself. An EVM client calls view functions."
+
+[[excuse]]
+id = "adapter-client-addresses-deployment-record-struct"
+pair = "pa-evm/cargo:anoma-pa-evm-bindings ↔ anoma-pa-solana-client/cargo:anoma-pa-solana-bindings"
+key = "rust crate::addresses::DeploymentRecord struct"
+evm = []
+solana = ["pub struct crate::addresses::DeploymentRecord"]
+reason = "anoma/dos-pm#158: parses a deployment record, for this crate and the forwarders' clients. Each EVM crate has a private copy of its parser."
+
+[[excuse]]
+id = "adapter-client-addresses-clusters-fn"
+pair = "pa-evm/cargo:anoma-pa-evm-bindings ↔ anoma-pa-solana-client/cargo:anoma-pa-solana-bindings"
+key = "rust crate::addresses::clusters fn"
+evm = []
+solana = ["pub fn crate::addresses::clusters() -> impl core::iter::traits::iterator::Iterator<Item = solana_cluster_type::ClusterType>"]
+reason = "anoma/dos-pm#158: every cluster the Solana SDK names, among which a client finds the one behind an RPC by its genesis hash. An EVM node answers with its chain id."
+
+[[excuse]]
+id = "adapter-client-addresses-protocol-adapter-address-fn"
+pair = "pa-evm/cargo:anoma-pa-evm-bindings ↔ anoma-pa-solana-client/cargo:anoma-pa-solana-bindings"
+key = "rust crate::addresses::protocol_adapter_address fn"
+evm = ["pub fn crate::addresses::protocol_adapter_address(environment: crate::addresses::Environment, chain: &alloy_chains::generated::named::NamedChain) -> core::option::Option<alloy_primitives::bits::address::Address>"]
+solana = ["pub fn crate::addresses::protocol_adapter_address(environment: crate::addresses::Environment, cluster: &solana_cluster_type::ClusterType) -> core::option::Option<solana_address::Address>"]
+reason = "anoma/dos-pm#158: the same item with each chain's own types."
+
+[[excuse]]
+id = "adapter-client-addresses-protocol-adapter-deployments-map-fn"
+pair = "pa-evm/cargo:anoma-pa-evm-bindings ↔ anoma-pa-solana-client/cargo:anoma-pa-solana-bindings"
+key = "rust crate::addresses::protocol_adapter_deployments_map fn"
+evm = ["pub fn crate::addresses::protocol_adapter_deployments_map(environment: crate::addresses::Environment) -> std::collections::hash::map::HashMap<alloy_chains::generated::named::NamedChain, alloy_primitives::bits::address::Address>"]
+solana = ["pub fn crate::addresses::protocol_adapter_deployments_map(environment: crate::addresses::Environment) -> alloc::vec::Vec<(solana_cluster_type::ClusterType, solana_address::Address)>"]
+reason = "anoma/dos-pm#158: the same function with each chain's own types. It returns a list on Solana because `ClusterType` cannot be a map key."
+
+[[excuse]]
+id = "adapter-client-constants-mod"
+pair = "pa-evm/cargo:anoma-pa-evm-bindings ↔ anoma-pa-solana-client/cargo:anoma-pa-solana-bindings"
+key = "rust crate::constants mod"
+evm = []
+solana = ["pub mod crate::constants"]
+reason = "anoma/dos-pm#158: sizes and limits of the program's accounts and transactions. An EVM call has no accounts to size."
+
+[[excuse]]
+id = "adapter-client-contract-error-enum"
+pair = "pa-evm/cargo:anoma-pa-evm-bindings ↔ anoma-pa-solana-client/cargo:anoma-pa-solana-bindings"
+key = "rust crate::contract::Error enum"
+evm = []
+solana = ["pub enum crate::contract::Error"]
+reason = "anoma/dos-pm#158: why a read failed. On EVM this is alloy's contract error."
+
+[[excuse]]
+id = "adapter-client-contract-protocol-adapter-instance-struct"
+pair = "pa-evm/cargo:anoma-pa-evm-bindings ↔ anoma-pa-solana-client/cargo:anoma-pa-solana-bindings"
+key = "rust crate::contract::ProtocolAdapterInstance struct"
+evm = []
+solana = ["pub struct crate::contract::ProtocolAdapterInstance<'a>"]
+reason = "anoma/dos-pm#158: the adapter at an address with its reads. alloy generates the EVM one."
+
+[[excuse]]
+id = "adapter-client-contract-result-type"
+pair = "pa-evm/cargo:anoma-pa-evm-bindings ↔ anoma-pa-solana-client/cargo:anoma-pa-solana-bindings"
+key = "rust crate::contract::Result type"
+evm = []
+solana = ["pub type crate::contract::Result<T> = core::result::Result<T, crate::contract::Error>"]
+reason = "anoma/dos-pm#158: the result of a read. On EVM this is alloy's contract result."
+
+[[excuse]]
+id = "adapter-client-contract-implementation-hash-fn"
+pair = "pa-evm/cargo:anoma-pa-evm-bindings ↔ anoma-pa-solana-client/cargo:anoma-pa-solana-bindings"
+key = "rust crate::contract::implementation_hash fn"
+evm = []
+solana = ["pub async fn crate::contract::implementation_hash(rpc: &solana_rpc_client::nonblocking::rpc_client::RpcClient, program: &solana_address::Address) -> crate::contract::Result<[u8; 32]>"]
+reason = "anoma/dos-pm#158: the hash of the code a program runs, which `get_implementation` returns. On EVM the proxy answers with an address."
+
+[[excuse]]
+id = "adapter-client-contract-protocol-adapter-fn"
+pair = "pa-evm/cargo:anoma-pa-evm-bindings ↔ anoma-pa-solana-client/cargo:anoma-pa-solana-bindings"
+key = "rust crate::contract::protocol_adapter fn"
+evm = ["pub async fn crate::contract::protocol_adapter(provider: &alloy_provider::provider::erased::DynProvider, environment: crate::addresses::Environment) -> crate::error::BindingsResult<crate::generated::protocol_adapter::ProtocolAdapter::ProtocolAdapterInstance<alloy_provider::provider::erased::DynProvider>>"]
+solana = ["pub async fn crate::contract::protocol_adapter(rpc: &solana_rpc_client::nonblocking::rpc_client::RpcClient, environment: crate::addresses::Environment) -> crate::error::BindingsResult<crate::contract::ProtocolAdapterInstance<'_>>"]
+reason = "anoma/dos-pm#158: the same item with each chain's own types."
+
+[[excuse]]
+id = "adapter-client-contract-transport-error-fn"
+pair = "pa-evm/cargo:anoma-pa-evm-bindings ↔ anoma-pa-solana-client/cargo:anoma-pa-solana-bindings"
+key = "rust crate::contract::transport_error fn"
+evm = []
+solana = ["pub fn crate::contract::transport_error(what: &str) -> impl core::ops::function::FnOnce(solana_rpc_client_api::client_error::Error) -> crate::contract::Error + '_"]
+reason = "anoma/dos-pm#158: turns an RPC error into this module's error, for the forwarders' clients. alloy does this on EVM."
+
+[[excuse]]
+id = "adapter-client-contract-view-fn"
+pair = "pa-evm/cargo:anoma-pa-evm-bindings ↔ anoma-pa-solana-client/cargo:anoma-pa-solana-bindings"
+key = "rust crate::contract::view fn"
+evm = []
+solana = ["pub async fn crate::contract::view<T: borsh::de::BorshDeserialize>(rpc: &solana_rpc_client::nonblocking::rpc_client::RpcClient, program: &solana_address::Address, ix: solana_instruction::Instruction, fee_payer: &solana_address::Address, what: &str) -> crate::contract::Result<T>"]
+reason = "anoma/dos-pm#158: reads an instruction's return value by simulation, for the forwarders' clients. alloy calls an EVM view function."
+
+[[excuse]]
+id = "adapter-client-conversion-conversion-error-enum"
+pair = "pa-evm/cargo:anoma-pa-evm-bindings ↔ anoma-pa-solana-client/cargo:anoma-pa-solana-bindings"
+key = "rust crate::conversion::ConversionError enum"
+evm = []
+solana = ["pub enum crate::conversion::ConversionError"]
+reason = "anoma/dos-pm#158: why a transaction does not convert to the program's types. The EVM conversion panics instead."
+
+[[excuse]]
+id = "adapter-client-conversion-placeholder-transaction-fn"
+pair = "pa-evm/cargo:anoma-pa-evm-bindings ↔ anoma-pa-solana-client/cargo:anoma-pa-solana-bindings"
+key = "rust crate::conversion::placeholder_transaction fn"
+evm = []
+solana = ["pub fn crate::conversion::placeholder_transaction(tx: &anoma_rm_core::transaction::Transaction, selector: [u8; 4]) -> core::result::Result<crate::generated::protocol_adapter::types::Transaction, crate::conversion::ConversionError>"]
+reason = "anoma/dos-pm#158: a transaction with a placeholder for its proof, for the estimate before the proof exists. EVM integrators build the same placeholder themselves."
+
+[[excuse]]
+id = "adapter-client-error-bindings-error-rpc-transport-error-member"
+pair = "pa-evm/cargo:anoma-pa-evm-bindings ↔ anoma-pa-solana-client/cargo:anoma-pa-solana-bindings"
+key = "rust crate::error::BindingsError::RpcTransportError member"
+evm = ["pub crate::error::BindingsError::RpcTransportError(alloy_json_rpc::error::RpcError<alloy_transport::error::TransportErrorKind>)"]
+solana = ["pub crate::error::BindingsError::RpcTransportError(solana_rpc_client_api::client_error::Error)"]
+reason = "anoma/dos-pm#158: the same item with each chain's own types."
+
+[[excuse]]
+id = "adapter-client-error-bindings-error-transaction-decoding-error-member"
+pair = "pa-evm/cargo:anoma-pa-evm-bindings ↔ anoma-pa-solana-client/cargo:anoma-pa-solana-bindings"
+key = "rust crate::error::BindingsError::TransactionDecodingError member"
+evm = ["pub crate::error::BindingsError::TransactionDecodingError(alloy_sol_types::errors::Error)"]
+solana = []
+reason = "anoma/dos-pm#158: alloy could not decode a transaction's call data. The Solana client returns `ConversionError` or `Error` for its own decoding."
+
+[[excuse]]
+id = "adapter-client-error-bindings-error-unsupported-chain-member"
+pair = "pa-evm/cargo:anoma-pa-evm-bindings ↔ anoma-pa-solana-client/cargo:anoma-pa-solana-bindings"
+key = "rust crate::error::BindingsError::UnsupportedChain member"
+evm = ["pub crate::error::BindingsError::UnsupportedChain(alloy_chains::generated::named::NamedChain)"]
+solana = ["pub crate::error::BindingsError::UnsupportedChain(solana_cluster_type::ClusterType)"]
+reason = "anoma/dos-pm#158: the same item with each chain's own types."
+
+[[excuse]]
+id = "adapter-client-estimate-mod"
+pair = "pa-evm/cargo:anoma-pa-evm-bindings ↔ anoma-pa-solana-client/cargo:anoma-pa-solana-bindings"
+key = "rust crate::estimate mod"
+evm = []
+solana = ["pub mod crate::estimate"]
+reason = "anoma/dos-pm#158: estimates a settlement's compute units before its proof exists. On EVM an integrator asks the node with `eth_estimateGas`."
+
+[[excuse]]
+id = "adapter-client-events-mod"
+pair = "pa-evm/cargo:anoma-pa-evm-bindings ↔ anoma-pa-solana-client/cargo:anoma-pa-solana-bindings"
+key = "rust crate::events mod"
+evm = []
+solana = ["pub mod crate::events"]
+reason = "anoma/dos-pm#158: decodes the program's events from a transaction. alloy generates this for an EVM contract."
+
+[[excuse]]
+id = "adapter-client-external-call-mod"
+pair = "pa-evm/cargo:anoma-pa-evm-bindings ↔ anoma-pa-solana-client/cargo:anoma-pa-solana-bindings"
+key = "rust crate::external_call mod"
+evm = []
+solana = ["pub mod crate::external_call"]
+reason = "anoma/dos-pm#158: the encoding of a call to a forwarder, which states how many accounts the call takes. On EVM a call is encoded as the ABI's types."
+
+[[excuse]]
+id = "adapter-client-forwarders-mod"
+pair = "pa-evm/cargo:anoma-pa-evm-bindings ↔ anoma-pa-solana-client/cargo:anoma-pa-solana-bindings"
+key = "rust crate::forwarders mod"
+evm = []
+solana = ["pub mod crate::forwarders"]
+reason = "anoma/dos-pm#158: the accounts and instructions that a forwarder adds to a settlement. An EVM call passes no accounts."
+
+[[excuse]]
+id = "adapter-client-generated-u256-le-bytes-struct"
+pair = "pa-evm/cargo:anoma-pa-evm-bindings ↔ anoma-pa-solana-client/cargo:anoma-pa-solana-bindings"
+key = "rust crate::generated::U256LeBytes struct"
+evm = []
+solana = ["pub struct crate::generated::U256LeBytes(pub [u8; 32])"]
+reason = "anoma/dos-pm#158: RISC Zero's 32-byte number type, which the IDL generator needs by name. alloy has its own."
+
+[[excuse]]
+id = "adapter-client-generated-protocol-adapter-mod"
+pair = "pa-evm/cargo:anoma-pa-evm-bindings ↔ anoma-pa-solana-client/cargo:anoma-pa-solana-bindings"
+key = "rust crate::generated::protocol_adapter mod"
+evm = []
+solana = ["pub mod crate::generated::protocol_adapter"]
+reason = "anoma/dos-pm#158: the bindings that `declare_program!` generates from the IDL. The EVM crate's generated module has other contents, and the interface itself is compared as ABI and IDL."
+
+[[excuse]]
+id = "adapter-client-generated-verifier-router-mod"
+pair = "pa-evm/cargo:anoma-pa-evm-bindings ↔ anoma-pa-solana-client/cargo:anoma-pa-solana-bindings"
+key = "rust crate::generated::verifier_router mod"
+evm = []
+solana = ["pub mod crate::generated::verifier_router"]
+reason = "anoma/dos-pm#158: the bindings of the RISC Zero verifier router, whose accounts a settlement passes. On EVM the adapter calls the router itself."
+
+[[excuse]]
+id = "adapter-client-helpers-alchemy-error-env-file-error-member"
+pair = "pa-evm/cargo:anoma-pa-evm-bindings ↔ anoma-pa-solana-client/cargo:anoma-pa-solana-bindings"
+key = "rust crate::helpers::AlchemyError::EnvFileError member"
+evm = []
+solana = ["pub crate::helpers::AlchemyError::EnvFileError(alloc::string::String)"]
+reason = "anoma/dos-pm#158: a `.env` file exists but does not load. The EVM helper ignores that, and the caller then sees only that the key is missing."
+
+[[excuse]]
+id = "adapter-client-helpers-alchemy-subdomain-fn"
+pair = "pa-evm/cargo:anoma-pa-evm-bindings ↔ anoma-pa-solana-client/cargo:anoma-pa-solana-bindings"
+key = "rust crate::helpers::alchemy_subdomain fn"
+evm = ["pub fn crate::helpers::alchemy_subdomain(chain: &alloy_chains::generated::named::NamedChain) -> crate::helpers::AlchemyResult<&'static str>"]
+solana = ["pub fn crate::helpers::alchemy_subdomain(cluster: &solana_cluster_type::ClusterType) -> crate::helpers::AlchemyResult<&'static str>"]
+reason = "anoma/dos-pm#158: the same item with each chain's own types."
+
+[[excuse]]
+id = "adapter-client-helpers-alchemy-url-fn"
+pair = "pa-evm/cargo:anoma-pa-evm-bindings ↔ anoma-pa-solana-client/cargo:anoma-pa-solana-bindings"
+key = "rust crate::helpers::alchemy_url fn"
+evm = ["pub fn crate::helpers::alchemy_url(chain: &alloy_chains::generated::named::NamedChain) -> crate::helpers::AlchemyResult<url::Url>"]
+solana = ["pub fn crate::helpers::alchemy_url(cluster: &solana_cluster_type::ClusterType) -> crate::helpers::AlchemyResult<url::Url>"]
+reason = "anoma/dos-pm#158: the same item with each chain's own types."
+
+[[excuse]]
+id = "adapter-client-instructions-mod"
+pair = "pa-evm/cargo:anoma-pa-evm-bindings ↔ anoma-pa-solana-client/cargo:anoma-pa-solana-bindings"
+key = "rust crate::instructions mod"
+evm = []
+solana = ["pub mod crate::instructions"]
+reason = "anoma/dos-pm#158: builds the program's instructions with their accounts. alloy generates the calls of an EVM contract."
+
+[[excuse]]
+id = "adapter-client-merkle-mod"
+pair = "pa-evm/cargo:anoma-pa-evm-bindings ↔ anoma-pa-solana-client/cargo:anoma-pa-solana-bindings"
+key = "rust crate::merkle mod"
+evm = []
+solana = ["pub mod crate::merkle"]
+reason = "anoma/dos-pm#158: computes the tree root that a settlement produces, which names an account it must pass. On EVM the contract computes it."
+
+[[excuse]]
+id = "adapter-client-pda-mod"
+pair = "pa-evm/cargo:anoma-pa-evm-bindings ↔ anoma-pa-solana-client/cargo:anoma-pa-solana-bindings"
+key = "rust crate::pda mod"
+evm = []
+solana = ["pub mod crate::pda"]
+reason = "anoma/dos-pm#158: derives the addresses of the program's accounts. EVM storage has no addresses."
+
+[[excuse]]
+id = "adapter-client-settlement-mod"
+pair = "pa-evm/cargo:anoma-pa-evm-bindings ↔ anoma-pa-solana-client/cargo:anoma-pa-solana-bindings"
+key = "rust crate::settlement mod"
+evm = []
+solana = ["pub mod crate::settlement"]
+reason = "anoma/dos-pm#158: plans a settlement's accounts, uploads and transactions. On EVM a settlement is one call."
+
+[[excuse]]
+id = "adapter-client-submission-mod"
+pair = "pa-evm/cargo:anoma-pa-evm-bindings ↔ anoma-pa-solana-client/cargo:anoma-pa-solana-bindings"
+key = "rust crate::submission mod"
+evm = []
+solana = ["pub mod crate::submission"]
+reason = "anoma/dos-pm#158: reads what a settlement needs from the chain and collects each forwarder's accounts before planning it. An EVM call passes no accounts."
+
+[[excuse]]
+id = "forwarder-client-generated-deployment-parameters-module"
+pair = "anomapay-erc20-forwarder/cargo:anomapay-erc20-forwarder-bindings ↔ anomapay-spl-token-forwarder/cargo:anomapay-spl-token-forwarder-bindings"
+key = "forge bind crate::generated::deployment_parameters module"
+evm = ["DeploymentParameters"]
+solana = []
+reason = "anoma/dos-pm#159: a module that `forge bind` generates from the contracts. Its interface is compared as ABI and IDL, and proxies and Solidity interfaces have no Solana counterpart."
+
+[[excuse]]
+id = "forwarder-client-generated-emergency-migrating-erc20-forwarder-module"
+pair = "anomapay-erc20-forwarder/cargo:anomapay-erc20-forwarder-bindings ↔ anomapay-spl-token-forwarder/cargo:anomapay-spl-token-forwarder-bindings"
+key = "forge bind crate::generated::emergency_migrating_erc20_forwarder module"
+evm = ["EmergencyMigratingERC20Forwarder"]
+solana = []
+reason = "anoma/dos-pm#159: a module that `forge bind` generates from the contracts. Its interface is compared as ABI and IDL, and proxies and Solidity interfaces have no Solana counterpart."
+
+[[excuse]]
+id = "forwarder-client-generated-erc1967-proxy-module"
+pair = "anomapay-erc20-forwarder/cargo:anomapay-erc20-forwarder-bindings ↔ anomapay-spl-token-forwarder/cargo:anomapay-spl-token-forwarder-bindings"
+key = "forge bind crate::generated::erc1967_proxy module"
+evm = ["ERC1967Proxy"]
+solana = []
+reason = "anoma/dos-pm#159: a module that `forge bind` generates from the contracts. Its interface is compared as ABI and IDL, and proxies and Solidity interfaces have no Solana counterpart."
+
+[[excuse]]
+id = "forwarder-client-generated-erc20-forwarder-module"
+pair = "anomapay-erc20-forwarder/cargo:anomapay-erc20-forwarder-bindings ↔ anomapay-spl-token-forwarder/cargo:anomapay-spl-token-forwarder-bindings"
+key = "forge bind crate::generated::erc20_forwarder module"
+evm = ["ERC20Forwarder"]
+solana = []
+reason = "anoma/dos-pm#159: a module that `forge bind` generates from the contracts. Its interface is compared as ABI and IDL, and proxies and Solidity interfaces have no Solana counterpart."
+
+[[excuse]]
+id = "forwarder-client-package-name"
+pair = "anomapay-erc20-forwarder/cargo:anomapay-erc20-forwarder-bindings ↔ anomapay-spl-token-forwarder/cargo:anomapay-spl-token-forwarder-bindings"
+key = "package name"
+evm = ["anomapay-erc20-forwarder-bindings"]
+solana = ["anomapay-spl-token-forwarder-bindings"]
+reason = "anoma/dos-pm#147: each crate is named after its chain and, for the forwarder, its token standard."
+
+[[excuse]]
+id = "forwarder-client-accounts-mod"
+pair = "anomapay-erc20-forwarder/cargo:anomapay-erc20-forwarder-bindings ↔ anomapay-spl-token-forwarder/cargo:anomapay-spl-token-forwarder-bindings"
+key = "rust crate::accounts mod"
+evm = []
+solana = ["pub mod crate::accounts"]
+reason = "anoma/dos-pm#158: decodes the program's accounts, whose state a Solana client reads itself. An EVM client calls view functions."
+
+[[excuse]]
+id = "forwarder-client-addresses-environment-enum"
+pair = "anomapay-erc20-forwarder/cargo:anomapay-erc20-forwarder-bindings ↔ anomapay-spl-token-forwarder/cargo:anomapay-spl-token-forwarder-bindings"
+key = "rust crate::addresses::Environment enum"
+evm = ["pub enum crate::addresses::Environment"]
+solana = []
+reason = "anoma/dos-pm#158: the forwarder's client uses the enum of the adapter's client on Solana. The EVM crate has a copy of its own."
+
+[[excuse]]
+id = "forwarder-client-addresses-environment-use"
+pair = "anomapay-erc20-forwarder/cargo:anomapay-erc20-forwarder-bindings ↔ anomapay-spl-token-forwarder/cargo:anomapay-spl-token-forwarder-bindings"
+key = "rust crate::addresses::Environment use"
+evm = []
+solana = ["pub use crate::addresses::Environment"]
+reason = "anoma/dos-pm#158: the forwarder's client uses the enum of the adapter's client on Solana. The EVM crate has a copy of its own."
+
+[[excuse]]
+id = "forwarder-client-addresses-legacy-forwarder-struct"
+pair = "anomapay-erc20-forwarder/cargo:anomapay-erc20-forwarder-bindings ↔ anomapay-spl-token-forwarder/cargo:anomapay-spl-token-forwarder-bindings"
+key = "rust crate::addresses::LegacyForwarder struct"
+evm = ["pub struct crate::addresses::LegacyForwarder"]
+solana = []
+reason = "anoma/dos-pm#158: a V1 forwarder and its logic ref. Solana has no V1 forwarder whose resources can migrate."
+
+[[excuse]]
+id = "forwarder-client-addresses-erc20-forwarder-address-fn"
+pair = "anomapay-erc20-forwarder/cargo:anomapay-erc20-forwarder-bindings ↔ anomapay-spl-token-forwarder/cargo:anomapay-spl-token-forwarder-bindings"
+key = "rust crate::addresses::erc20_forwarder_address fn"
+evm = ["pub fn crate::addresses::erc20_forwarder_address(environment: crate::addresses::Environment, chain: &alloy_chains::generated::named::NamedChain) -> core::option::Option<alloy_primitives::bits::address::Address>"]
+solana = []
+reason = "anoma/dos-pm#158: the same function under the chain's token standard, `erc20_forwarder_address` on EVM and `spl_token_forwarder_address` on Solana."
+
+[[excuse]]
+id = "forwarder-client-addresses-erc20-forwarder-deployments-map-fn"
+pair = "anomapay-erc20-forwarder/cargo:anomapay-erc20-forwarder-bindings ↔ anomapay-spl-token-forwarder/cargo:anomapay-spl-token-forwarder-bindings"
+key = "rust crate::addresses::erc20_forwarder_deployments_map fn"
+evm = ["pub fn crate::addresses::erc20_forwarder_deployments_map(environment: crate::addresses::Environment) -> std::collections::hash::map::HashMap<alloy_chains::generated::named::NamedChain, alloy_primitives::bits::address::Address>"]
+solana = []
+reason = "anoma/dos-pm#158: the same function under the chain's token standard, `erc20_forwarder_deployments_map` on EVM and `spl_token_forwarder_deployments_map` on Solana."
+
+[[excuse]]
+id = "forwarder-client-addresses-legacy-erc20-forwarder-fn"
+pair = "anomapay-erc20-forwarder/cargo:anomapay-erc20-forwarder-bindings ↔ anomapay-spl-token-forwarder/cargo:anomapay-spl-token-forwarder-bindings"
+key = "rust crate::addresses::legacy_erc20_forwarder fn"
+evm = ["pub fn crate::addresses::legacy_erc20_forwarder(chain: &alloy_chains::generated::named::NamedChain) -> core::option::Option<crate::addresses::LegacyForwarder>"]
+solana = []
+reason = "anoma/dos-pm#158: the V1 forwarder of a chain. Solana has no V1 forwarder whose resources can migrate."
+
+[[excuse]]
+id = "forwarder-client-addresses-legacy-erc20-forwarder-deployments-map-fn"
+pair = "anomapay-erc20-forwarder/cargo:anomapay-erc20-forwarder-bindings ↔ anomapay-spl-token-forwarder/cargo:anomapay-spl-token-forwarder-bindings"
+key = "rust crate::addresses::legacy_erc20_forwarder_deployments_map fn"
+evm = ["pub fn crate::addresses::legacy_erc20_forwarder_deployments_map() -> std::collections::hash::map::HashMap<alloy_chains::generated::named::NamedChain, crate::addresses::LegacyForwarder>"]
+solana = []
+reason = "anoma/dos-pm#158: the V1 forwarder of every chain. Solana has no V1 forwarder whose resources can migrate."
+
+[[excuse]]
+id = "forwarder-client-addresses-spl-token-forwarder-address-fn"
+pair = "anomapay-erc20-forwarder/cargo:anomapay-erc20-forwarder-bindings ↔ anomapay-spl-token-forwarder/cargo:anomapay-spl-token-forwarder-bindings"
+key = "rust crate::addresses::spl_token_forwarder_address fn"
+evm = []
+solana = ["pub fn crate::addresses::spl_token_forwarder_address(environment: anoma_pa_solana_client::addresses::Environment, cluster: &solana_cluster_type::ClusterType) -> core::option::Option<solana_address::Address>"]
+reason = "anoma/dos-pm#158: the same function under the chain's token standard, `erc20_forwarder_address` on EVM and `spl_token_forwarder_address` on Solana."
+
+[[excuse]]
+id = "forwarder-client-addresses-spl-token-forwarder-deployments-map-fn"
+pair = "anomapay-erc20-forwarder/cargo:anomapay-erc20-forwarder-bindings ↔ anomapay-spl-token-forwarder/cargo:anomapay-spl-token-forwarder-bindings"
+key = "rust crate::addresses::spl_token_forwarder_deployments_map fn"
+evm = []
+solana = ["pub fn crate::addresses::spl_token_forwarder_deployments_map(environment: anoma_pa_solana_client::addresses::Environment) -> alloc::vec::Vec<(solana_cluster_type::ClusterType, solana_address::Address)>"]
+reason = "anoma/dos-pm#158: the same function under the chain's token standard, `erc20_forwarder_deployments_map` on EVM and `spl_token_forwarder_deployments_map` on Solana."
+
+[[excuse]]
+id = "forwarder-client-constants-mod"
+pair = "anomapay-erc20-forwarder/cargo:anomapay-erc20-forwarder-bindings ↔ anomapay-spl-token-forwarder/cargo:anomapay-spl-token-forwarder-bindings"
+key = "rust crate::constants mod"
+evm = []
+solana = ["pub mod crate::constants"]
+reason = "anoma/dos-pm#158: sizes and limits of the program's accounts and transactions. An EVM call has no accounts to size."
+
+[[excuse]]
+id = "forwarder-client-contract-emergency-migrating-enum"
+pair = "anomapay-erc20-forwarder/cargo:anomapay-erc20-forwarder-bindings ↔ anomapay-spl-token-forwarder/cargo:anomapay-spl-token-forwarder-bindings"
+key = "rust crate::contract::EmergencyMigrating enum"
+evm = []
+solana = ["pub enum crate::contract::EmergencyMigrating"]
+reason = "anoma/dos-pm#158: marks an instance of the emergency-migrating build. On EVM each contract has its own instance type."
+
+[[excuse]]
+id = "forwarder-client-contract-emergency-migrating-spl-token-forwarder-instance-type"
+pair = "anomapay-erc20-forwarder/cargo:anomapay-erc20-forwarder-bindings ↔ anomapay-spl-token-forwarder/cargo:anomapay-spl-token-forwarder-bindings"
+key = "rust crate::contract::EmergencyMigratingSplTokenForwarderInstance type"
+evm = []
+solana = ["pub type crate::contract::EmergencyMigratingSplTokenForwarderInstance<'a> = crate::contract::Instance<'a, crate::contract::EmergencyMigrating>"]
+reason = "anoma/dos-pm#158: the emergency-migrating build at an address. alloy generates the EVM one inside its generated module."
+
+[[excuse]]
+id = "forwarder-client-contract-error-use"
+pair = "anomapay-erc20-forwarder/cargo:anomapay-erc20-forwarder-bindings ↔ anomapay-spl-token-forwarder/cargo:anomapay-spl-token-forwarder-bindings"
+key = "rust crate::contract::Error use"
+evm = []
+solana = ["pub use crate::contract::Error"]
+reason = "anoma/dos-pm#158: why a read failed, from the adapter's client. On EVM this is alloy's contract error."
+
+[[excuse]]
+id = "forwarder-client-contract-instance-struct"
+pair = "anomapay-erc20-forwarder/cargo:anomapay-erc20-forwarder-bindings ↔ anomapay-spl-token-forwarder/cargo:anomapay-spl-token-forwarder-bindings"
+key = "rust crate::contract::Instance struct"
+evm = []
+solana = ["pub struct crate::contract::Instance<'a, B>"]
+reason = "anoma/dos-pm#158: the forwarder at an address with its reads, for either build. alloy generates one for each EVM contract."
+
+[[excuse]]
+id = "forwarder-client-contract-production-enum"
+pair = "anomapay-erc20-forwarder/cargo:anomapay-erc20-forwarder-bindings ↔ anomapay-spl-token-forwarder/cargo:anomapay-spl-token-forwarder-bindings"
+key = "rust crate::contract::Production enum"
+evm = []
+solana = ["pub enum crate::contract::Production"]
+reason = "anoma/dos-pm#158: marks an instance of the standard build. On EVM each contract has its own instance type."
+
+[[excuse]]
+id = "forwarder-client-contract-result-use"
+pair = "anomapay-erc20-forwarder/cargo:anomapay-erc20-forwarder-bindings ↔ anomapay-spl-token-forwarder/cargo:anomapay-spl-token-forwarder-bindings"
+key = "rust crate::contract::Result use"
+evm = []
+solana = ["pub use crate::contract::Result"]
+reason = "anoma/dos-pm#158: the result of a read, from the adapter's client. On EVM this is alloy's contract result."
+
+[[excuse]]
+id = "forwarder-client-contract-spl-token-forwarder-instance-type"
+pair = "anomapay-erc20-forwarder/cargo:anomapay-erc20-forwarder-bindings ↔ anomapay-spl-token-forwarder/cargo:anomapay-spl-token-forwarder-bindings"
+key = "rust crate::contract::SplTokenForwarderInstance type"
+evm = []
+solana = ["pub type crate::contract::SplTokenForwarderInstance<'a> = crate::contract::Instance<'a, crate::contract::Production>"]
+reason = "anoma/dos-pm#158: the standard build at an address. alloy generates the EVM one inside its generated module."
+
+[[excuse]]
+id = "forwarder-client-contract-erc20-forwarder-fn"
+pair = "anomapay-erc20-forwarder/cargo:anomapay-erc20-forwarder-bindings ↔ anomapay-spl-token-forwarder/cargo:anomapay-spl-token-forwarder-bindings"
+key = "rust crate::contract::erc20_forwarder fn"
+evm = ["pub async fn crate::contract::erc20_forwarder(provider: &alloy_provider::provider::erased::DynProvider, environment: crate::addresses::Environment) -> crate::error::BindingsResult<crate::generated::erc20_forwarder::ERC20Forwarder::ERC20ForwarderInstance<alloy_provider::provider::erased::DynProvider>>"]
+solana = []
+reason = "anoma/dos-pm#158: the same function under the chain's token standard, `erc20_forwarder` on EVM and `spl_token_forwarder` on Solana."
+
+[[excuse]]
+id = "forwarder-client-contract-spl-token-forwarder-fn"
+pair = "anomapay-erc20-forwarder/cargo:anomapay-erc20-forwarder-bindings ↔ anomapay-spl-token-forwarder/cargo:anomapay-spl-token-forwarder-bindings"
+key = "rust crate::contract::spl_token_forwarder fn"
+evm = []
+solana = ["pub async fn crate::contract::spl_token_forwarder(rpc: &solana_rpc_client::nonblocking::rpc_client::RpcClient, environment: anoma_pa_solana_client::addresses::Environment) -> crate::error::BindingsResult<crate::contract::SplTokenForwarderInstance<'_>>"]
+reason = "anoma/dos-pm#158: the same function under the chain's token standard, `erc20_forwarder` on EVM and `spl_token_forwarder` on Solana."
+
+[[excuse]]
+id = "forwarder-client-emergency-migrating-mod"
+pair = "anomapay-erc20-forwarder/cargo:anomapay-erc20-forwarder-bindings ↔ anomapay-spl-token-forwarder/cargo:anomapay-spl-token-forwarder-bindings"
+key = "rust crate::emergency_migrating mod"
+evm = []
+solana = ["pub mod crate::emergency_migrating"]
+reason = "anoma/dos-pm#158: builds the emergency-migrating build's instructions and derives its accounts. alloy generates the calls of an EVM contract."
+
+[[excuse]]
+id = "forwarder-client-error-bindings-error-rpc-transport-error-member"
+pair = "anomapay-erc20-forwarder/cargo:anomapay-erc20-forwarder-bindings ↔ anomapay-spl-token-forwarder/cargo:anomapay-spl-token-forwarder-bindings"
+key = "rust crate::error::BindingsError::RpcTransportError member"
+evm = ["pub crate::error::BindingsError::RpcTransportError(alloy_json_rpc::error::RpcError<alloy_transport::error::TransportErrorKind>)"]
+solana = ["pub crate::error::BindingsError::RpcTransportError(solana_rpc_client_api::client_error::Error)"]
+reason = "anoma/dos-pm#158: the same item with each chain's own types."
+
+[[excuse]]
+id = "forwarder-client-error-bindings-error-unsupported-chain-member"
+pair = "anomapay-erc20-forwarder/cargo:anomapay-erc20-forwarder-bindings ↔ anomapay-spl-token-forwarder/cargo:anomapay-spl-token-forwarder-bindings"
+key = "rust crate::error::BindingsError::UnsupportedChain member"
+evm = ["pub crate::error::BindingsError::UnsupportedChain(alloy_chains::generated::named::NamedChain)"]
+solana = ["pub crate::error::BindingsError::UnsupportedChain(solana_cluster_type::ClusterType)"]
+reason = "anoma/dos-pm#158: the same item with each chain's own types."
+
+[[excuse]]
+id = "forwarder-client-forwarder-mod"
+pair = "anomapay-erc20-forwarder/cargo:anomapay-erc20-forwarder-bindings ↔ anomapay-spl-token-forwarder/cargo:anomapay-spl-token-forwarder-bindings"
+key = "rust crate::forwarder mod"
+evm = []
+solana = ["pub mod crate::forwarder"]
+reason = "anoma/dos-pm#158: builds the program's instructions and call accounts. alloy generates the calls of an EVM contract, which pass no accounts."
+
+[[excuse]]
+id = "forwarder-client-generated-emergency-migrating-spl-token-forwarder-mod"
+pair = "anomapay-erc20-forwarder/cargo:anomapay-erc20-forwarder-bindings ↔ anomapay-spl-token-forwarder/cargo:anomapay-spl-token-forwarder-bindings"
+key = "rust crate::generated::emergency_migrating_spl_token_forwarder mod"
+evm = []
+solana = ["pub mod crate::generated::emergency_migrating_spl_token_forwarder"]
+reason = "anoma/dos-pm#158: the bindings that `declare_program!` generates from the IDL. The interface itself is compared as ABI and IDL."
+
+[[excuse]]
+id = "forwarder-client-generated-spl-token-forwarder-mod"
+pair = "anomapay-erc20-forwarder/cargo:anomapay-erc20-forwarder-bindings ↔ anomapay-spl-token-forwarder/cargo:anomapay-spl-token-forwarder-bindings"
+key = "rust crate::generated::spl_token_forwarder mod"
+evm = []
+solana = ["pub mod crate::generated::spl_token_forwarder"]
+reason = "anoma/dos-pm#158: the bindings that `declare_program!` generates from the IDL. The interface itself is compared as ABI and IDL."
+
+[[excuse]]
+id = "forwarder-client-input-mod"
+pair = "anomapay-erc20-forwarder/cargo:anomapay-erc20-forwarder-bindings ↔ anomapay-spl-token-forwarder/cargo:anomapay-spl-token-forwarder-bindings"
+key = "rust crate::input mod"
+evm = []
+solana = ["pub mod crate::input"]
+reason = "anoma/dos-pm#158: the encoding of a wrap, an unwrap and a migration. An EVM client encodes the ABI's types with alloy."
+
+[[excuse]]
+id = "forwarder-client-pda-mod"
+pair = "anomapay-erc20-forwarder/cargo:anomapay-erc20-forwarder-bindings ↔ anomapay-spl-token-forwarder/cargo:anomapay-spl-token-forwarder-bindings"
+key = "rust crate::pda mod"
+evm = []
+solana = ["pub mod crate::pda"]
+reason = "anoma/dos-pm#158: derives the addresses of the program's accounts. EVM storage has no addresses."
+
+[[excuse]]
+id = "forwarder-client-settlement-mod"
+pair = "anomapay-erc20-forwarder/cargo:anomapay-erc20-forwarder-bindings ↔ anomapay-spl-token-forwarder/cargo:anomapay-spl-token-forwarder-bindings"
+key = "rust crate::settlement mod"
+evm = []
+solana = ["pub mod crate::settlement"]
+reason = "anoma/dos-pm#158: plans a settlement's accounts, uploads and transactions. On EVM a settlement is one call."
+
+[[excuse]]
+id = "forwarder-client-submitter-mod"
+pair = "anomapay-erc20-forwarder/cargo:anomapay-erc20-forwarder-bindings ↔ anomapay-spl-token-forwarder/cargo:anomapay-spl-token-forwarder-bindings"
+key = "rust crate::submitter mod"
+evm = []
+solana = ["pub mod crate::submitter"]
+reason = "anoma/dos-pm#158: adds what a wrap needs before its settlement: the signature check and the nonce record. On EVM Permit2 does both inside the call."
+
+[[excuse]]
+id = "forwarder-client-wrap-message-mod"
+pair = "anomapay-erc20-forwarder/cargo:anomapay-erc20-forwarder-bindings ↔ anomapay-spl-token-forwarder/cargo:anomapay-spl-token-forwarder-bindings"
+key = "rust crate::wrap_message mod"
+evm = []
+solana = ["pub mod crate::wrap_message"]
+reason = "anoma/dos-pm#158: the message a user signs to allow a wrap. On EVM it is Permit2's typed data, which wallets and alloy encode."
+
+[[excuse]]
+id = "adapter-account-pastate-account"
+pair = "pa-evm/crates/bindings/src/generated/protocol_adapter.rs ↔ solana-protocol-adapter/solana-pa-prototype/idl/protocol_adapter.json"
+key = "account PAStateAccount"
+evm = []
+solana = ["(schema_version: u8, bump: u8, owner: address, kind_tree_root: bytes32, paused: bool, root: bytes32, next_index: u64, current_depth: u8, frontier: vec<bytes32>, denied_consumed_logic_refs: vec<bytes32>, denied_created_logic_refs: vec<bytes32>)"]
+reason = "anoma/dos-pm#153: the adapter's state. Solana keeps a program's state in accounts, and the IDL lists their layouts. EVM storage is not in the ABI."
+
+[[excuse]]
+id = "adapter-account-tx-data-account"
+pair = "pa-evm/crates/bindings/src/generated/protocol_adapter.rs ↔ solana-protocol-adapter/solana-pa-prototype/idl/protocol_adapter.json"
+key = "account TxDataAccount"
+evm = []
+solana = ["(bump: u8, authority: address, written_len: u32, payload: bytes)"]
+reason = "anoma/dos-pm#150: a transaction uploaded in parts, because a Solana transaction is too small for most settlements. An EVM call carries it whole."
+
+[[excuse]]
+id = "adapter-error-forwarder-program-mismatch"
+pair = "pa-evm/crates/bindings/src/generated/protocol_adapter.rs ↔ solana-protocol-adapter/solana-pa-prototype/idl/protocol_adapter.json"
+key = "error ForwarderProgramMismatch"
+evm = []
+solana = ["error"]
+reason = "anoma/dos-pm#153: the account passed for a call is not the forwarder that the resource names. On EVM the adapter calls the named address itself."
+
+[[excuse]]
+id = "adapter-error-invalid-external-call-blob"
+pair = "pa-evm/crates/bindings/src/generated/protocol_adapter.rs ↔ solana-protocol-adapter/solana-pa-prototype/idl/protocol_adapter.json"
+key = "error InvalidExternalCallBlob"
+evm = []
+solana = ["error"]
+reason = "anoma/dos-pm#153: the data of a call to a forwarder does not decode. On EVM the ABI decoder refuses it without an error of the contract."
+
+[[excuse]]
+id = "adapter-error-invalid-proof"
+pair = "pa-evm/crates/bindings/src/generated/protocol_adapter.rs ↔ solana-protocol-adapter/solana-pa-prototype/idl/protocol_adapter.json"
+key = "error InvalidProof"
+evm = []
+solana = ["error"]
+reason = "anoma/dos-pm#153: the aggregation proof's seal does not decode, or its points are not canonical. On EVM the RISC Zero verifier, another contract, refuses such a proof with its own error."
+
+[[excuse]]
+id = "adapter-error-invalid-transaction-data"
+pair = "pa-evm/crates/bindings/src/generated/protocol_adapter.rs ↔ solana-protocol-adapter/solana-pa-prototype/idl/protocol_adapter.json"
+key = "error InvalidTransactionData"
+evm = []
+solana = ["error"]
+reason = "anoma/dos-pm#153: the transaction's data does not decode, or names accounts it does not pass. On EVM the ABI decoder refuses such data without an error of the contract."
+
+[[excuse]]
+id = "adapter-error-invalid-verifier-entry"
+pair = "pa-evm/crates/bindings/src/generated/protocol_adapter.rs ↔ solana-protocol-adapter/solana-pa-prototype/idl/protocol_adapter.json"
+key = "error InvalidVerifierEntry"
+evm = []
+solana = ["error"]
+reason = "anoma/dos-pm#153: the account passed is not the verifier router's entry. On EVM a call passes no accounts."
+
+[[excuse]]
+id = "adapter-error-invalid-verifier-router"
+pair = "pa-evm/crates/bindings/src/generated/protocol_adapter.rs ↔ solana-protocol-adapter/solana-pa-prototype/idl/protocol_adapter.json"
+key = "error InvalidVerifierRouter"
+evm = []
+solana = ["error"]
+reason = "anoma/dos-pm#153: the account passed is not the verifier router. On EVM a call passes no accounts."
+
+[[excuse]]
+id = "adapter-error-nullifier-pda-mismatch"
+pair = "pa-evm/crates/bindings/src/generated/protocol_adapter.rs ↔ solana-protocol-adapter/solana-pa-prototype/idl/protocol_adapter.json"
+key = "error NullifierPdaMismatch"
+evm = []
+solana = ["error"]
+reason = "anoma/dos-pm#153: the account passed is not the one that records the nullifier. On EVM a call passes no accounts."
+
+[[excuse]]
+id = "adapter-error-reentrancy-guard-reentrant-call"
+pair = "pa-evm/crates/bindings/src/generated/protocol_adapter.rs ↔ solana-protocol-adapter/solana-pa-prototype/idl/protocol_adapter.json"
+key = "error ReentrancyGuardReentrantCall"
+evm = ["error"]
+solana = []
+reason = "anoma/dos-pm#153: a forwarder called back into the adapter. The Solana runtime refuses such a call."
+
+[[excuse]]
+id = "adapter-error-root-marker-missing"
+pair = "pa-evm/crates/bindings/src/generated/protocol_adapter.rs ↔ solana-protocol-adapter/solana-pa-prototype/idl/protocol_adapter.json"
+key = "error RootMarkerMissing"
+evm = []
+solana = ["error"]
+reason = "anoma/dos-pm#153: a settlement that creates resources passed no account for its new root. On EVM a call passes no accounts."
+
+[[excuse]]
+id = "adapter-error-root-pda-mismatch"
+pair = "pa-evm/crates/bindings/src/generated/protocol_adapter.rs ↔ solana-protocol-adapter/solana-pa-prototype/idl/protocol_adapter.json"
+key = "error RootPdaMismatch"
+evm = []
+solana = ["error"]
+reason = "anoma/dos-pm#153: the account passed is not the one that records the new root. On EVM a call passes no accounts."
+
+[[excuse]]
+id = "adapter-error-tx-data-bounds-exceeded"
+pair = "pa-evm/crates/bindings/src/generated/protocol_adapter.rs ↔ solana-protocol-adapter/solana-pa-prototype/idl/protocol_adapter.json"
+key = "error TxDataBoundsExceeded"
+evm = []
+solana = ["error"]
+reason = "anoma/dos-pm#153: a write to an upload goes past its end. An EVM call carries the transaction whole, so it has no uploads."
+
+[[excuse]]
+id = "adapter-error-unauthorized"
+pair = "pa-evm/crates/bindings/src/generated/protocol_adapter.rs ↔ solana-protocol-adapter/solana-pa-prototype/idl/protocol_adapter.json"
+key = "error Unauthorized"
+evm = []
+solana = ["error"]
+reason = "anoma/dos-pm#153: the signer is not the program's deployer, for `initialize`, or not the upload's owner. An EVM proxy is initialized in the transaction that deploys it, and EVM has no uploads."
+
+[[excuse]]
+id = "adapter-error-unsupported-state-schema"
+pair = "pa-evm/crates/bindings/src/generated/protocol_adapter.rs ↔ solana-protocol-adapter/solana-pa-prototype/idl/protocol_adapter.json"
+key = "error UnsupportedStateSchema"
+evm = []
+solana = ["error"]
+reason = "anoma/dos-pm#153: the state account has another layout than this build reads, as between an upgrade and its migration. EVM storage has no layout version."
+
+[[excuse]]
+id = "adapter-error-zero-risc-zero-verifier-router-not-allowed"
+pair = "pa-evm/crates/bindings/src/generated/protocol_adapter.rs ↔ solana-protocol-adapter/solana-pa-prototype/idl/protocol_adapter.json"
+key = "error ZeroRiscZeroVerifierRouterNotAllowed"
+evm = ["error"]
+solana = []
+reason = "anoma/dos-pm#153: the constructor was given no verifier router. The Solana build compiles the router's address in."
+
+[[excuse]]
+id = "adapter-error-zero-risc-zero-verifier-selector-not-allowed"
+pair = "pa-evm/crates/bindings/src/generated/protocol_adapter.rs ↔ solana-protocol-adapter/solana-pa-prototype/idl/protocol_adapter.json"
+key = "error ZeroRiscZeroVerifierSelectorNotAllowed"
+evm = ["error"]
+solana = []
+reason = "anoma/dos-pm#153: the constructor was given no verifier selector. The Solana build compiles the selector in."
+
+[[excuse]]
+id = "adapter-fn-execute-from-txdata"
+pair = "pa-evm/crates/bindings/src/generated/protocol_adapter.rs ↔ solana-protocol-adapter/solana-pa-prototype/idl/protocol_adapter.json"
+key = "fn execute_from_txdata"
+evm = []
+solana = ["(upload_id: u64)"]
+reason = "anoma/dos-pm#150: `execute` for a transaction uploaded in parts, because a Solana transaction is too small for most settlements. An EVM call carries it whole."
+
+[[excuse]]
+id = "adapter-fn-get-implementation"
+pair = "pa-evm/crates/bindings/src/generated/protocol_adapter.rs ↔ solana-protocol-adapter/solana-pa-prototype/idl/protocol_adapter.json"
+key = "fn get_implementation"
+evm = ["() -> address"]
+solana = []
+reason = "anoma/dos-pm#155: the address of the code behind the proxy. The Solana program has no proxy; its client answers with `ProtocolAdapterInstance::get_implementation` (anoma-pa-solana-bindings, `contract`), the hash of the code the program runs."
+
+[[excuse]]
+id = "adapter-fn-migrate-state"
+pair = "pa-evm/crates/bindings/src/generated/protocol_adapter.rs ↔ solana-protocol-adapter/solana-pa-prototype/idl/protocol_adapter.json"
+key = "fn migrate_state"
+evm = []
+solana = ["()"]
+reason = "anoma/dos-pm#155: rewrites the state account from the previous build's layout after an upgrade. EVM storage keeps its layout across an upgrade. A later build drops it."
+
+[[excuse]]
+id = "adapter-fn-txdata-close"
+pair = "pa-evm/crates/bindings/src/generated/protocol_adapter.rs ↔ solana-protocol-adapter/solana-pa-prototype/idl/protocol_adapter.json"
+key = "fn txdata_close"
+evm = []
+solana = ["(upload_id: u64)"]
+reason = "anoma/dos-pm#150: closes an upload and returns its rent to its owner. An EVM call carries the transaction whole."
+
+[[excuse]]
+id = "adapter-fn-txdata-init"
+pair = "pa-evm/crates/bindings/src/generated/protocol_adapter.rs ↔ solana-protocol-adapter/solana-pa-prototype/idl/protocol_adapter.json"
+key = "fn txdata_init"
+evm = []
+solana = ["(upload_id: u64, capacity: u32)"]
+reason = "anoma/dos-pm#150: opens an upload of a transaction in parts. An EVM call carries the transaction whole."
+
+[[excuse]]
+id = "adapter-fn-txdata-write"
+pair = "pa-evm/crates/bindings/src/generated/protocol_adapter.rs ↔ solana-protocol-adapter/solana-pa-prototype/idl/protocol_adapter.json"
+key = "fn txdata_write"
+evm = []
+solana = ["(upload_id: u64, offset: u32, data: bytes)"]
+reason = "anoma/dos-pm#150: writes a part of an uploaded transaction. An EVM call carries the transaction whole."
+
+[[excuse]]
+id = "adapter-type-deletion-criterion"
+pair = "pa-evm/crates/bindings/src/generated/protocol_adapter.rs ↔ solana-protocol-adapter/solana-pa-prototype/idl/protocol_adapter.json"
+key = "type DeletionCriterion"
+evm = []
+solana = ["enum {Immediately, Never}"]
+reason = "anoma/dos-pm#150: when a resource's data may be deleted. The EVM ABI writes the same enum as `uint8`, without its name."
+
+[[excuse]]
+id = "forwarder-account-config"
+pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/erc20_forwarder.rs ↔ anomapay-spl-token-forwarder/crates/client/idls/spl_token_forwarder.json"
+key = "account Config"
+evm = []
+solana = ["(protocol_adapter: address, logic_ref: bytes32, version: u64, owner: address)"]
+reason = "anoma/dos-pm#154: the forwarder's state. Solana keeps a program's state in accounts, and the IDL lists their layouts. EVM storage is not in the ABI."
+
+[[excuse]]
+id = "forwarder-error-reentrancy-guard-reentrant-call"
+pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/erc20_forwarder.rs ↔ anomapay-spl-token-forwarder/crates/client/idls/spl_token_forwarder.json"
+key = "error ReentrancyGuardReentrantCall"
+evm = ["error"]
+solana = []
+reason = "anoma/dos-pm#154: a token called back into the forwarder. The Solana runtime refuses such a call."
+
+[[excuse]]
+id = "forwarder-error-unauthorized"
+pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/erc20_forwarder.rs ↔ anomapay-spl-token-forwarder/crates/client/idls/spl_token_forwarder.json"
+key = "error Unauthorized"
+evm = []
+solana = ["error"]
+reason = "anoma/dos-pm#154: the signer of `initialize` is not the program's deployer. An EVM proxy is initialized in the transaction that deploys it."
+
+[[excuse]]
+id = "emergency-forwarder-account-config"
+pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/emergency_migrating_erc20_forwarder.rs ↔ anomapay-spl-token-forwarder/crates/client/idls/emergency_migrating_spl_token_forwarder.json"
+key = "account Config"
+evm = []
+solana = ["(protocol_adapter: address, logic_ref: bytes32, version: u64, owner: address)"]
+reason = "anoma/dos-pm#154: the forwarder's state. Solana keeps a program's state in accounts, and the IDL lists their layouts. EVM storage is not in the ABI."
+
+[[excuse]]
+id = "emergency-forwarder-error-invalid-pa-state"
+pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/emergency_migrating_erc20_forwarder.rs ↔ anomapay-spl-token-forwarder/crates/client/idls/emergency_migrating_spl_token_forwarder.json"
+key = "error InvalidPaState"
+evm = []
+solana = ["error"]
+reason = "anoma/dos-pm#154: the account passed is not the adapter's state, or has another layout. On EVM the forwarder calls the adapter's functions."
+
+[[excuse]]
+id = "emergency-forwarder-error-invalid-vulnerable-logic-refs-pda"
+pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/emergency_migrating_erc20_forwarder.rs ↔ anomapay-spl-token-forwarder/crates/client/idls/emergency_migrating_spl_token_forwarder.json"
+key = "error InvalidVulnerableLogicRefsPda"
+evm = []
+solana = ["error"]
+reason = "anoma/dos-pm#154: the account passed is not the list of vulnerable logic refs. On EVM a call passes no accounts."
+
+[[excuse]]
+id = "emergency-forwarder-error-nullifier-pda-mismatch"
+pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/emergency_migrating_erc20_forwarder.rs ↔ anomapay-spl-token-forwarder/crates/client/idls/emergency_migrating_spl_token_forwarder.json"
+key = "error NullifierPdaMismatch"
+evm = []
+solana = ["error"]
+reason = "anoma/dos-pm#154: the account passed is not the adapter's record of the nullifier. On EVM the forwarder asks the adapter."
+
+[[excuse]]
+id = "emergency-forwarder-error-reentrancy-guard-reentrant-call"
+pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/emergency_migrating_erc20_forwarder.rs ↔ anomapay-spl-token-forwarder/crates/client/idls/emergency_migrating_spl_token_forwarder.json"
+key = "error ReentrancyGuardReentrantCall"
+evm = ["error"]
+solana = []
+reason = "anoma/dos-pm#154: a token called back into the forwarder. The Solana runtime refuses such a call."
+
+[[excuse]]
+id = "emergency-forwarder-error-unauthorized"
+pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/emergency_migrating_erc20_forwarder.rs ↔ anomapay-spl-token-forwarder/crates/client/idls/emergency_migrating_spl_token_forwarder.json"
+key = "error Unauthorized"
+evm = []
+solana = ["error"]
+reason = "anoma/dos-pm#154: the signer of `initialize` is not the program's deployer. An EVM proxy is initialized in the transaction that deploys it."
+
+[[excuse]]
+id = "emergency-forwarder-fn-legacy-forwarder"
+pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/emergency_migrating_erc20_forwarder.rs ↔ anomapay-spl-token-forwarder/crates/client/idls/emergency_migrating_spl_token_forwarder.json"
+key = "fn legacy_forwarder"
+evm = ["() -> address"]
+solana = []
+reason = "anoma/dos-pm#154: the view function `LEGACY_FORWARDER`. The Solana IDL has it as the constant `LEGACY_FORWARDER`, and the client answers it with `EmergencyMigratingSplTokenForwarderInstance::legacy_forwarder`."
+
+[[excuse]]
+id = "unpaired-forwarder-bases-repository"
+pair = "forwarder-bases (unpaired)"
+key = "repository"
+evm = ["published"]
+solana = []
+reason = "anoma/dos-pm#152: what two EVM forwarders share. Solana has one production forwarder, which takes the shared check from the adapter's crate."
+
+[[excuse]]
+id = "unpaired-pa-solana-client-package"
+pair = "anoma-pa-solana-client/npm:@anomaorg/pa-solana-client (unpaired)"
+key = "package"
+evm = []
+solana = ["published"]
+reason = "anoma/dos-pm#158: the TypeScript client. An EVM TypeScript client takes the ABI and an address into viem, so it needs no package."
+
+[[excuse]]
+id = "unpaired-cargo-spl-token-forwarder-package"
+pair = "anomapay-spl-token-forwarder/cargo:spl-token-forwarder (unpaired)"
+key = "package"
+evm = []
+solana = ["published"]
+reason = "anoma/dos-pm#161: the program's crate. EVM publishes a contract as Solidity sources."
+
+[[excuse]]
+id = "unpaired-anomapay-spl-token-forwarder-package"
+pair = "anomapay-spl-token-forwarder/npm:@anomaorg/anomapay-spl-token-forwarder (unpaired)"
+key = "package"
+evm = []
+solana = ["published"]
+reason = "anoma/dos-pm#158: the TypeScript client. An EVM TypeScript client takes the ABI and an address into viem, so it needs no package."
+
+[[excuse]]
+id = "unpaired-cargo-anoma-forwarder-bases-bindings-package"
+pair = "forwarder-bases/cargo:anoma-forwarder-bases-bindings (unpaired)"
+key = "package"
+evm = ["published"]
+solana = []
+reason = "anoma/dos-pm#152: what two EVM forwarders share. Solana has one production forwarder, which takes the shared check from the adapter's crate."
+
+[[excuse]]
+id = "unpaired-cargo-protocol-adapter-package"
+pair = "solana-protocol-adapter/cargo:protocol-adapter (unpaired)"
+key = "package"
+evm = []
+solana = ["published"]
+reason = "anoma/dos-pm#161: the program's crate, from which forwarders take its types. EVM contracts share Solidity sources instead."
