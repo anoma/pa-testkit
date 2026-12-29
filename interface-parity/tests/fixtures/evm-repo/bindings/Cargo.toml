@@ -6,6 +6,7 @@ edition = "2024"
 [workspace]
 
 [features]
-extra = []
+extra = ["dep:evm-extra"]
 
 [dependencies]
+evm-extra = { path = "../extra", optional = true }

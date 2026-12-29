@@ -169,6 +169,9 @@ pub fn cargo_metadata_surface(pkg: &cargo_metadata::Package) -> Surface {
     s.insert("package name", pkg.name.as_str());
     s.insert("package version", pkg.version.to_string());
     for (feature, enables) in &pkg.features {
+        // The dependencies a feature turns on differ by chain, as
+        // dependencies do; the features it turns on are its shape.
+        let enables: Vec<&String> = enables.iter().filter(|e| !e.starts_with("dep:")).collect();
         s.insert(format!("package feature {feature}"), format!("{enables:?}"));
     }
     for dep in &pkg.dependencies {

@@ -118,7 +118,7 @@ impl Line {
         match (self.evm.is_empty(), self.solana.is_empty()) {
             (false, true) => Outcome::OnlyEvm,
             (true, false) => Outcome::OnlySolana,
-            _ if self.evm == self.solana => Outcome::Match,
+            _ if self.same() => Outcome::Match,
             _ => Outcome::Differs,
         }
     }
@@ -128,26 +128,31 @@ impl Line {
         matches!(self.outcome(), Outcome::OnlyEvm | Outcome::OnlySolana)
     }
 
-    /// Whether a line of [`fold`]ed ones says nothing about parity:
-    /// - a dependency of a kind (normal, dev or build) that only one side
-    ///   has, since two chains need different crates;
-    /// - a dependency whose version requirements differ only in how exactly
-    ///   they are written (`^2` and `^2.0.21`). A shared crate that falls
-    ///   behind (`^2.0.0` and `^2.1.0`) still compares;
-    /// - a shipped file only one side has, with the values folded into it.
+    /// Whether the line is a dependency.
+    fn dependency(&self) -> bool {
+        self.key.starts_with("package dependency ")
+    }
+
+    /// Whether both sides publish the same: equal values or, for a
+    /// dependency, version requirements that differ only in how exactly they
+    /// are written (`^2` and `^2.0.21`). A shared crate that falls behind
+    /// (`^2.0.0` and `^2.1.0`) differs.
+    fn same(&self) -> bool {
+        self.evm == self.solana
+            || (self.dependency()
+                && self.evm.len() == self.solana.len()
+                && std::iter::zip(&self.evm, &self.solana)
+                    .all(|(evm, solana)| same_as_written(evm, solana)))
+    }
+
+    /// Whether a line of [`fold`]ed ones says nothing about parity: on one
+    /// side only, and
+    /// - a dependency of a kind (normal, dev or build), since two chains need
+    ///   different crates; or
+    /// - a shipped file, with the values folded into it.
     pub fn left_out(&self) -> bool {
-        if self.key.starts_with("package dependency ") {
-            return match self.outcome() {
-                Outcome::Match => false,
-                Outcome::OnlyEvm | Outcome::OnlySolana => true,
-                Outcome::Differs => {
-                    self.evm.len() == self.solana.len()
-                        && std::iter::zip(&self.evm, &self.solana)
-                            .all(|(evm, solana)| same_as_written(evm, solana))
-                }
-            };
-        }
-        self.key.starts_with("file ") && self.parent.is_none() && self.one_sided()
+        self.one_sided()
+            && (self.dependency() || (self.key.starts_with("file ") && self.parent.is_none()))
     }
 }
 
@@ -245,7 +250,6 @@ mod tests {
             ("file both.json", "present"),
             ("package dependency alloy normal", "^2"),
             ("package dependency arm normal", "^2.1.0"),
-            ("package dependency same normal", "^1"),
             ("package dependency thiserror normal", "^2.0.21"),
         ]);
         evm.insert("file both.json#/evm", "1");
@@ -255,7 +259,6 @@ mod tests {
             ("file idl.json", "present"),
             ("package dependency anchor-lang normal", "^1"),
             ("package dependency arm normal", "^2.0.0"),
-            ("package dependency same normal", "^1"),
             ("package dependency thiserror normal", "^2"),
         ]);
         solana.insert("file idl.json#/name", "x");
@@ -271,7 +274,7 @@ mod tests {
                 "file both.json Match",
                 "file both.json#/evm OnlyEvm",
                 "package dependency arm normal Differs",
-                "package dependency same normal Match",
+                "package dependency thiserror normal Match",
             ]
         );
     }

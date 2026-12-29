@@ -190,7 +190,7 @@ id = "adapter-client-feature-solana"
 pair = "pa-evm/cargo:anoma-pa-evm-bindings ↔ anoma-pa-solana-client/cargo:anoma-pa-solana-bindings"
 key = "package feature solana"
 evm = []
-solana = ["[\"dep:anchor\", \"dep:solana-instruction\", \"dep:solana-message\", \"dep:solana-pubkey\", \"dep:solana-sdk-ids\", \"dep:serde_json\", \"dep:solana-cluster-type\"]"]
+solana = ["[]"]
 reason = "anoma/dos-pm#160: an optional feature of the Solana crate; the EVM crate has none. The Solana SDK crates. Without it, a consumer that needs only the wire formats and the Merkle helpers does not build them."
 
 [[excuse]]
@@ -198,7 +198,7 @@ id = "adapter-client-feature-arm"
 pair = "pa-evm/cargo:anoma-pa-evm-bindings ↔ anoma-pa-solana-client/cargo:anoma-pa-solana-bindings"
 key = "package feature arm"
 evm = []
-solana = ["[\"solana\", \"dep:anoma-rm-risc0\", \"dep:risc0-zkvm\"]"]
+solana = ["[\"solana\"]"]
 reason = "anoma/dos-pm#160: an optional feature of the Solana crate; the EVM crate has none. The conversion of a proven ARM transaction. A consumer that settles nothing does not build the RISC Zero crates."
 
 [[excuse]]
@@ -206,7 +206,7 @@ id = "adapter-client-feature-rpc"
 pair = "pa-evm/cargo:anoma-pa-evm-bindings ↔ anoma-pa-solana-client/cargo:anoma-pa-solana-bindings"
 key = "package feature rpc"
 evm = []
-solana = ["[\"solana\", \"arm\", \"dep:solana-rpc-client\", \"dep:solana-rpc-client-api\", \"dep:solana-signature\", \"dep:solana-transaction\", \"dep:solana-transaction-error\", \"dep:base64\", \"dep:thiserror\", \"dep:dotenvy\", \"dep:url\"]"]
+solana = ["[\"solana\", \"arm\"]"]
 reason = "anoma/dos-pm#160: an optional feature of the Solana crate; the EVM crate has none. Everything that uses the network. A consumer that only builds instructions does not build an RPC client."
 
 [[excuse]]
@@ -214,7 +214,7 @@ id = "adapter-client-feature-estimate"
 pair = "pa-evm/cargo:anoma-pa-evm-bindings ↔ anoma-pa-solana-client/cargo:anoma-pa-solana-bindings"
 key = "package feature estimate"
 evm = []
-solana = ["[\"rpc\", \"dep:litesvm\", \"dep:agave-feature-set\", \"dep:solana-program-runtime\", \"dep:solana-account\", \"dep:solana-clock\", \"dep:solana-feature-gate-interface\", \"dep:tokio\"]"]
+solana = ["[\"rpc\"]"]
 reason = "anoma/dos-pm#160: an optional feature of the Solana crate; the EVM crate has none. The settlement estimate before a proof, which runs the program locally. Only a consumer that estimates builds the local Solana runtime."
 
 [[excuse]]
@@ -230,7 +230,7 @@ id = "forwarder-client-feature-solana"
 pair = "anomapay-erc20-forwarder/cargo:anomapay-erc20-forwarder-bindings ↔ anomapay-spl-token-forwarder/cargo:anomapay-spl-token-forwarder-bindings"
 key = "package feature solana"
 evm = []
-solana = ["[\"anoma-pa-solana-client/solana\", \"dep:solana-cluster-type\", \"dep:solana-compute-budget-interface\", \"dep:solana-ed25519-program\", \"dep:solana-instruction\", \"dep:solana-pubkey\", \"dep:solana-sdk-ids\", \"dep:spl-associated-token-account-interface\", \"dep:spl-token-interface\"]"]
+solana = ["[\"anoma-pa-solana-client/solana\"]"]
 reason = "anoma/dos-pm#160: an optional feature of the Solana crate; the EVM crate has none. The Solana SDK crates. Without it, a consumer that needs only the wire formats does not build them."
 
 [[excuse]]
@@ -238,7 +238,7 @@ id = "forwarder-client-feature-rpc"
 pair = "anomapay-erc20-forwarder/cargo:anomapay-erc20-forwarder-bindings ↔ anomapay-spl-token-forwarder/cargo:anomapay-spl-token-forwarder-bindings"
 key = "package feature rpc"
 evm = []
-solana = ["[\"solana\", \"anoma-pa-solana-client/rpc\", \"dep:solana-message\", \"dep:solana-rpc-client\", \"dep:solana-rpc-client-api\", \"dep:solana-signature\", \"dep:solana-transaction\", \"dep:solana-transaction-error\", \"dep:thiserror\"]"]
+solana = ["[\"solana\", \"anoma-pa-solana-client/rpc\"]"]
 reason = "anoma/dos-pm#160: an optional feature of the Solana crate; the EVM crate has none. Everything that uses the network. A consumer that only builds instructions does not build an RPC client."
 
 [[excuse]]
@@ -248,3 +248,315 @@ key = "repository"
 evm = []
 solana = ["published"]
 reason = "anoma/dos-pm#162: the adapter's client stays in a repository of its own, by choice. pa-evm keeps its bindings beside its contracts."
+
+[[excuse]]
+id = "adapter-fn-upgrade-to-and-call"
+pair = "pa-evm/crates/bindings/src/generated/protocol_adapter.rs ↔ solana-protocol-adapter/solana-pa-prototype/idl/protocol_adapter.json"
+key = "fn upgrade_to_and_call"
+evm = ["(new_implementation: address, data: bytes)"]
+solana = []
+reason = "anoma/dos-pm#155: replaces the code behind the proxy and calls it in one transaction. A Solana program's new code runs only from the next slot, so its counterpart, `upgrade`, takes no call to make."
+
+[[excuse]]
+id = "adapter-fn-upgrade"
+pair = "pa-evm/crates/bindings/src/generated/protocol_adapter.rs ↔ solana-protocol-adapter/solana-pa-prototype/idl/protocol_adapter.json"
+key = "fn upgrade"
+evm = []
+solana = ["()"]
+reason = "anoma/dos-pm#155: the counterpart of `upgradeToAndCall`. The new code is in a buffer account, not at an address, and it cannot be called in the same transaction."
+
+[[excuse]]
+id = "adapter-fn-proxiable-uuid"
+pair = "pa-evm/crates/bindings/src/generated/protocol_adapter.rs ↔ solana-protocol-adapter/solana-pa-prototype/idl/protocol_adapter.json"
+key = "fn proxiable_uuid"
+evm = ["() -> bytes32"]
+solana = []
+reason = "anoma/dos-pm#155: lets a proxy check the storage slot of its new implementation. A Solana program is upgraded by the loader and has no proxy."
+
+[[excuse]]
+id = "adapter-fn-upgrade-interface-version"
+pair = "pa-evm/crates/bindings/src/generated/protocol_adapter.rs ↔ solana-protocol-adapter/solana-pa-prototype/idl/protocol_adapter.json"
+key = "fn upgrade_interface_version"
+evm = ["() -> string"]
+solana = []
+reason = "anoma/dos-pm#155: names the version of OpenZeppelin's proxy upgrade interface. A Solana program is upgraded by the loader and has no proxy."
+
+[[excuse]]
+id = "adapter-event-upgraded"
+pair = "pa-evm/crates/bindings/src/generated/protocol_adapter.rs ↔ solana-protocol-adapter/solana-pa-prototype/idl/protocol_adapter.json"
+key = "event Upgraded"
+evm = ["(implementation: address)"]
+solana = ["(implementation_hash: bytes32)"]
+reason = "anoma/dos-pm#155: both name the new code. On EVM it has an address. A Solana upgrade replaces the code in place, so its hash names it."
+
+[[excuse]]
+id = "adapter-error-invalid-upgrade-buffer"
+pair = "pa-evm/crates/bindings/src/generated/protocol_adapter.rs ↔ solana-protocol-adapter/solana-pa-prototype/idl/protocol_adapter.json"
+key = "error InvalidUpgradeBuffer"
+evm = []
+solana = ["error"]
+reason = "anoma/dos-pm#155: the buffer account an upgrade takes its code from holds no program. EVM has no buffer."
+
+[[excuse]]
+id = "adapter-error-address-empty-code"
+pair = "pa-evm/crates/bindings/src/generated/protocol_adapter.rs ↔ solana-protocol-adapter/solana-pa-prototype/idl/protocol_adapter.json"
+key = "error AddressEmptyCode"
+evm = ["error"]
+solana = []
+reason = "anoma/dos-pm#155: the address an upgrade calls has no code. A Solana upgrade takes a buffer and makes no call."
+
+[[excuse]]
+id = "adapter-error-failed-call"
+pair = "pa-evm/crates/bindings/src/generated/protocol_adapter.rs ↔ solana-protocol-adapter/solana-pa-prototype/idl/protocol_adapter.json"
+key = "error FailedCall"
+evm = ["error"]
+solana = []
+reason = "anoma/dos-pm#155: the call an upgrade makes into the new code failed. A Solana upgrade makes no call."
+
+[[excuse]]
+id = "adapter-error-erc1967-invalid-implementation"
+pair = "pa-evm/crates/bindings/src/generated/protocol_adapter.rs ↔ solana-protocol-adapter/solana-pa-prototype/idl/protocol_adapter.json"
+key = "error ERC1967InvalidImplementation"
+evm = ["error"]
+solana = []
+reason = "anoma/dos-pm#155: the new implementation's address has no code. A Solana upgrade takes a buffer, and `InvalidUpgradeBuffer` refuses one that holds no program."
+
+[[excuse]]
+id = "adapter-error-erc1967-non-payable"
+pair = "pa-evm/crates/bindings/src/generated/protocol_adapter.rs ↔ solana-protocol-adapter/solana-pa-prototype/idl/protocol_adapter.json"
+key = "error ERC1967NonPayable"
+evm = ["error"]
+solana = []
+reason = "anoma/dos-pm#155: an upgrade that makes no call was sent ether. A Solana instruction is not sent SOL."
+
+[[excuse]]
+id = "adapter-error-uupsunauthorized-call-context"
+pair = "pa-evm/crates/bindings/src/generated/protocol_adapter.rs ↔ solana-protocol-adapter/solana-pa-prototype/idl/protocol_adapter.json"
+key = "error UUPSUnauthorizedCallContext"
+evm = ["error"]
+solana = []
+reason = "anoma/dos-pm#155: an upgrade function was called outside the proxy, or a proxy-only check inside it. A Solana program has no proxy."
+
+[[excuse]]
+id = "adapter-error-uupsunsupported-proxiable-uuid"
+pair = "pa-evm/crates/bindings/src/generated/protocol_adapter.rs ↔ solana-protocol-adapter/solana-pa-prototype/idl/protocol_adapter.json"
+key = "error UUPSUnsupportedProxiableUUID"
+evm = ["error"]
+solana = []
+reason = "anoma/dos-pm#155: the new implementation names another proxy storage slot. A Solana program has no proxy."
+
+[[excuse]]
+id = "adapter-error-not-initializing"
+pair = "pa-evm/crates/bindings/src/generated/protocol_adapter.rs ↔ solana-protocol-adapter/solana-pa-prototype/idl/protocol_adapter.json"
+key = "error NotInitializing"
+evm = ["error"]
+solana = []
+reason = "anoma/dos-pm#155: OpenZeppelin's guard on an initializer of a base contract. A Solana program inherits none."
+
+[[excuse]]
+id = "forwarder-fn-upgrade-to-and-call"
+pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/erc20_forwarder.rs ↔ anomapay-spl-token-forwarder/crates/client/idls/spl_token_forwarder.json"
+key = "fn upgrade_to_and_call"
+evm = ["(new_implementation: address, data: bytes)"]
+solana = []
+reason = "anoma/dos-pm#155: replaces the code behind the proxy and calls it in one transaction. A Solana program's new code runs only from the next slot, so its counterpart, `upgrade`, takes no call to make."
+
+[[excuse]]
+id = "forwarder-fn-upgrade"
+pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/erc20_forwarder.rs ↔ anomapay-spl-token-forwarder/crates/client/idls/spl_token_forwarder.json"
+key = "fn upgrade"
+evm = []
+solana = ["()"]
+reason = "anoma/dos-pm#155: the counterpart of `upgradeToAndCall`. The new code is in a buffer account, not at an address, and it cannot be called in the same transaction."
+
+[[excuse]]
+id = "forwarder-fn-proxiable-uuid"
+pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/erc20_forwarder.rs ↔ anomapay-spl-token-forwarder/crates/client/idls/spl_token_forwarder.json"
+key = "fn proxiable_uuid"
+evm = ["() -> bytes32"]
+solana = []
+reason = "anoma/dos-pm#155: lets a proxy check the storage slot of its new implementation. A Solana program is upgraded by the loader and has no proxy."
+
+[[excuse]]
+id = "forwarder-fn-upgrade-interface-version"
+pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/erc20_forwarder.rs ↔ anomapay-spl-token-forwarder/crates/client/idls/spl_token_forwarder.json"
+key = "fn upgrade_interface_version"
+evm = ["() -> string"]
+solana = []
+reason = "anoma/dos-pm#155: names the version of OpenZeppelin's proxy upgrade interface. A Solana program is upgraded by the loader and has no proxy."
+
+[[excuse]]
+id = "forwarder-event-upgraded"
+pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/erc20_forwarder.rs ↔ anomapay-spl-token-forwarder/crates/client/idls/spl_token_forwarder.json"
+key = "event Upgraded"
+evm = ["(implementation: address)"]
+solana = ["(implementation_hash: bytes32)"]
+reason = "anoma/dos-pm#155: both name the new code. On EVM it has an address. A Solana upgrade replaces the code in place, so its hash names it."
+
+[[excuse]]
+id = "forwarder-error-invalid-upgrade-buffer"
+pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/erc20_forwarder.rs ↔ anomapay-spl-token-forwarder/crates/client/idls/spl_token_forwarder.json"
+key = "error InvalidUpgradeBuffer"
+evm = []
+solana = ["error"]
+reason = "anoma/dos-pm#155: the buffer account an upgrade takes its code from holds no program. EVM has no buffer."
+
+[[excuse]]
+id = "forwarder-error-address-empty-code"
+pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/erc20_forwarder.rs ↔ anomapay-spl-token-forwarder/crates/client/idls/spl_token_forwarder.json"
+key = "error AddressEmptyCode"
+evm = ["error"]
+solana = []
+reason = "anoma/dos-pm#155: the address an upgrade calls has no code. A Solana upgrade takes a buffer and makes no call."
+
+[[excuse]]
+id = "forwarder-error-failed-call"
+pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/erc20_forwarder.rs ↔ anomapay-spl-token-forwarder/crates/client/idls/spl_token_forwarder.json"
+key = "error FailedCall"
+evm = ["error"]
+solana = []
+reason = "anoma/dos-pm#155: the call an upgrade makes into the new code failed. A Solana upgrade makes no call."
+
+[[excuse]]
+id = "forwarder-error-erc1967-invalid-implementation"
+pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/erc20_forwarder.rs ↔ anomapay-spl-token-forwarder/crates/client/idls/spl_token_forwarder.json"
+key = "error ERC1967InvalidImplementation"
+evm = ["error"]
+solana = []
+reason = "anoma/dos-pm#155: the new implementation's address has no code. A Solana upgrade takes a buffer, and `InvalidUpgradeBuffer` refuses one that holds no program."
+
+[[excuse]]
+id = "forwarder-error-erc1967-non-payable"
+pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/erc20_forwarder.rs ↔ anomapay-spl-token-forwarder/crates/client/idls/spl_token_forwarder.json"
+key = "error ERC1967NonPayable"
+evm = ["error"]
+solana = []
+reason = "anoma/dos-pm#155: an upgrade that makes no call was sent ether. A Solana instruction is not sent SOL."
+
+[[excuse]]
+id = "forwarder-error-uupsunauthorized-call-context"
+pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/erc20_forwarder.rs ↔ anomapay-spl-token-forwarder/crates/client/idls/spl_token_forwarder.json"
+key = "error UUPSUnauthorizedCallContext"
+evm = ["error"]
+solana = []
+reason = "anoma/dos-pm#155: an upgrade function was called outside the proxy, or a proxy-only check inside it. A Solana program has no proxy."
+
+[[excuse]]
+id = "forwarder-error-uupsunsupported-proxiable-uuid"
+pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/erc20_forwarder.rs ↔ anomapay-spl-token-forwarder/crates/client/idls/spl_token_forwarder.json"
+key = "error UUPSUnsupportedProxiableUUID"
+evm = ["error"]
+solana = []
+reason = "anoma/dos-pm#155: the new implementation names another proxy storage slot. A Solana program has no proxy."
+
+[[excuse]]
+id = "forwarder-error-not-initializing"
+pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/erc20_forwarder.rs ↔ anomapay-spl-token-forwarder/crates/client/idls/spl_token_forwarder.json"
+key = "error NotInitializing"
+evm = ["error"]
+solana = []
+reason = "anoma/dos-pm#155: OpenZeppelin's guard on an initializer of a base contract. A Solana program inherits none."
+
+[[excuse]]
+id = "emergency-forwarder-fn-upgrade-to-and-call"
+pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/emergency_migrating_erc20_forwarder.rs ↔ anomapay-spl-token-forwarder/crates/client/idls/emergency_migrating_spl_token_forwarder.json"
+key = "fn upgrade_to_and_call"
+evm = ["(new_implementation: address, data: bytes)"]
+solana = []
+reason = "anoma/dos-pm#155: replaces the code behind the proxy and calls it in one transaction. A Solana program's new code runs only from the next slot, so its counterpart, `upgrade`, takes no call to make."
+
+[[excuse]]
+id = "emergency-forwarder-fn-upgrade"
+pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/emergency_migrating_erc20_forwarder.rs ↔ anomapay-spl-token-forwarder/crates/client/idls/emergency_migrating_spl_token_forwarder.json"
+key = "fn upgrade"
+evm = []
+solana = ["()"]
+reason = "anoma/dos-pm#155: the counterpart of `upgradeToAndCall`. The new code is in a buffer account, not at an address, and it cannot be called in the same transaction."
+
+[[excuse]]
+id = "emergency-forwarder-fn-proxiable-uuid"
+pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/emergency_migrating_erc20_forwarder.rs ↔ anomapay-spl-token-forwarder/crates/client/idls/emergency_migrating_spl_token_forwarder.json"
+key = "fn proxiable_uuid"
+evm = ["() -> bytes32"]
+solana = []
+reason = "anoma/dos-pm#155: lets a proxy check the storage slot of its new implementation. A Solana program is upgraded by the loader and has no proxy."
+
+[[excuse]]
+id = "emergency-forwarder-fn-upgrade-interface-version"
+pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/emergency_migrating_erc20_forwarder.rs ↔ anomapay-spl-token-forwarder/crates/client/idls/emergency_migrating_spl_token_forwarder.json"
+key = "fn upgrade_interface_version"
+evm = ["() -> string"]
+solana = []
+reason = "anoma/dos-pm#155: names the version of OpenZeppelin's proxy upgrade interface. A Solana program is upgraded by the loader and has no proxy."
+
+[[excuse]]
+id = "emergency-forwarder-event-upgraded"
+pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/emergency_migrating_erc20_forwarder.rs ↔ anomapay-spl-token-forwarder/crates/client/idls/emergency_migrating_spl_token_forwarder.json"
+key = "event Upgraded"
+evm = ["(implementation: address)"]
+solana = ["(implementation_hash: bytes32)"]
+reason = "anoma/dos-pm#155: both name the new code. On EVM it has an address. A Solana upgrade replaces the code in place, so its hash names it."
+
+[[excuse]]
+id = "emergency-forwarder-error-invalid-upgrade-buffer"
+pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/emergency_migrating_erc20_forwarder.rs ↔ anomapay-spl-token-forwarder/crates/client/idls/emergency_migrating_spl_token_forwarder.json"
+key = "error InvalidUpgradeBuffer"
+evm = []
+solana = ["error"]
+reason = "anoma/dos-pm#155: the buffer account an upgrade takes its code from holds no program. EVM has no buffer."
+
+[[excuse]]
+id = "emergency-forwarder-error-address-empty-code"
+pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/emergency_migrating_erc20_forwarder.rs ↔ anomapay-spl-token-forwarder/crates/client/idls/emergency_migrating_spl_token_forwarder.json"
+key = "error AddressEmptyCode"
+evm = ["error"]
+solana = []
+reason = "anoma/dos-pm#155: the address an upgrade calls has no code. A Solana upgrade takes a buffer and makes no call."
+
+[[excuse]]
+id = "emergency-forwarder-error-failed-call"
+pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/emergency_migrating_erc20_forwarder.rs ↔ anomapay-spl-token-forwarder/crates/client/idls/emergency_migrating_spl_token_forwarder.json"
+key = "error FailedCall"
+evm = ["error"]
+solana = []
+reason = "anoma/dos-pm#155: the call an upgrade makes into the new code failed. A Solana upgrade makes no call."
+
+[[excuse]]
+id = "emergency-forwarder-error-erc1967-invalid-implementation"
+pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/emergency_migrating_erc20_forwarder.rs ↔ anomapay-spl-token-forwarder/crates/client/idls/emergency_migrating_spl_token_forwarder.json"
+key = "error ERC1967InvalidImplementation"
+evm = ["error"]
+solana = []
+reason = "anoma/dos-pm#155: the new implementation's address has no code. A Solana upgrade takes a buffer, and `InvalidUpgradeBuffer` refuses one that holds no program."
+
+[[excuse]]
+id = "emergency-forwarder-error-erc1967-non-payable"
+pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/emergency_migrating_erc20_forwarder.rs ↔ anomapay-spl-token-forwarder/crates/client/idls/emergency_migrating_spl_token_forwarder.json"
+key = "error ERC1967NonPayable"
+evm = ["error"]
+solana = []
+reason = "anoma/dos-pm#155: an upgrade that makes no call was sent ether. A Solana instruction is not sent SOL."
+
+[[excuse]]
+id = "emergency-forwarder-error-uupsunauthorized-call-context"
+pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/emergency_migrating_erc20_forwarder.rs ↔ anomapay-spl-token-forwarder/crates/client/idls/emergency_migrating_spl_token_forwarder.json"
+key = "error UUPSUnauthorizedCallContext"
+evm = ["error"]
+solana = []
+reason = "anoma/dos-pm#155: an upgrade function was called outside the proxy, or a proxy-only check inside it. A Solana program has no proxy."
+
+[[excuse]]
+id = "emergency-forwarder-error-uupsunsupported-proxiable-uuid"
+pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/emergency_migrating_erc20_forwarder.rs ↔ anomapay-spl-token-forwarder/crates/client/idls/emergency_migrating_spl_token_forwarder.json"
+key = "error UUPSUnsupportedProxiableUUID"
+evm = ["error"]
+solana = []
+reason = "anoma/dos-pm#155: the new implementation names another proxy storage slot. A Solana program has no proxy."
+
+[[excuse]]
+id = "emergency-forwarder-error-not-initializing"
+pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/emergency_migrating_erc20_forwarder.rs ↔ anomapay-spl-token-forwarder/crates/client/idls/emergency_migrating_spl_token_forwarder.json"
+key = "error NotInitializing"
+evm = ["error"]
+solana = []
+reason = "anoma/dos-pm#155: OpenZeppelin's guard on an initializer of a base contract. A Solana program inherits none."
