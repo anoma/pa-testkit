@@ -4,7 +4,8 @@
 //! harness's to translate into these terms.
 
 use anoma_rm_risc0::Digest;
-use anoma_rm_risc0::aggregation_instance::AggregationInstance;
+use anoma_rm_risc0::aggregation_instance::{AggregationInstance, delta_projective};
+use anoma_rm_risc0::delta_proof::DeltaInstance;
 use sha3::{Digest as _, Keccak256};
 
 use crate::commitment_tree::FrontierCommitmentTree;
@@ -52,16 +53,33 @@ pub enum Event {
     },
     /// The transaction's commitments made this the latest root.
     CommitmentTreeRootAdded { root: Digest },
-    /// The transaction settled; its id is the keccak hash of its action tree
-    /// roots, in order.
+    /// The transaction settled; its id is [`transaction_id`]'s.
     TransactionExecuted { transaction_id: Digest },
 }
 
 /// The id of the transaction whose aggregation instance is `instance`, which
-/// its [`Event::TransactionExecuted`] carries: the keccak hash of its action
-/// tree roots, in order (the instance's delta message).
+/// its [`Event::TransactionExecuted`] carries, the hash its delta proof signs:
+/// the keccak hash of its action tree roots, in order (the instance's delta
+/// message), then the x and the y coordinate of the sum of its actions' deltas.
+///
+/// # Panics
+///
+/// If the deltas have no sum with coordinates (a delta is off the curve, or
+/// they cancel): no delta proof verifies then, so no adapter settles it.
 pub fn transaction_id(instance: &AggregationInstance) -> Digest {
-    Digest::from_bytes(Keccak256::digest(instance.delta_msg()).into())
+    let deltas: Vec<_> = instance
+        .actions
+        .iter()
+        .map(|action| delta_projective(action).expect("a delta is on the curve"))
+        .collect();
+    let delta =
+        DeltaInstance::new(&deltas, instance.delta_msg()).expect("the deltas do not cancel");
+    let point = delta.verifying_key.to_encoded_point(false);
+    // Uncompressed SEC1: the 0x04 tag, then the big-endian x and y.
+    let id = Keccak256::new()
+        .chain_update(&delta.message)
+        .chain_update(&point.as_bytes()[1..]);
+    Digest::from_bytes(id.finalize().into())
 }
 
 /// Which payload of a resource's app data a [`Event::Payload`] blob is from.
@@ -202,34 +220,37 @@ mod tests {
     use super::*;
     use anoma_rm_risc0::aggregation_instance::ActionAggregated;
 
-    fn instance(action_tree_roots: &[Digest]) -> AggregationInstance {
-        AggregationInstance {
-            compliance_vk: Digest::default(),
-            kind_tree_root: Digest::default(),
-            actions: action_tree_roots
-                .iter()
-                .map(|root| ActionAggregated {
-                    resource_instances: vec![],
-                    delta_x: [0; 8],
-                    delta_y: [0; 8],
-                    action_tree_root: *root,
-                })
-                .collect(),
+    /// secp256k1's generator G and 2G, as uncompressed SEC1 without the tag.
+    const G: &str = "79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798\
+                     483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8";
+    const TWO_G: &str = "c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5\
+                         1ae168fea63dc339a3c58419466ceaeef7f632653266d0e1236431a950cfe52a";
+
+    fn action(root: u8, delta: &str) -> ActionAggregated {
+        // The instance's words hold the big-endian coordinate's bytes in order.
+        let words = |hex: &str| -> [u32; 8] {
+            std::array::from_fn(|i| u32::from_str_radix(&hex[8 * i..][..8], 16).unwrap().to_be())
+        };
+        ActionAggregated {
+            resource_instances: vec![],
+            delta_x: words(&delta[..64]),
+            delta_y: words(&delta[64..]),
+            action_tree_root: Digest::from_bytes([root; 32]),
         }
     }
 
-    /// The id is keccak256 of the action tree roots concatenated: of no
-    /// bytes for no action, and of 32 zero bytes for one action whose root is
-    /// zero.
+    /// The id of two actions is keccak256 of their roots, then 3G, the sum of
+    /// their deltas G and 2G (computed independently, with noble).
     #[test]
-    fn the_transaction_id_is_the_keccak_of_the_action_tree_roots() {
+    fn the_transaction_id_is_the_keccak_of_the_action_tree_roots_and_the_delta() {
+        let instance = AggregationInstance {
+            compliance_vk: Digest::default(),
+            kind_tree_root: Digest::default(),
+            actions: vec![action(0x11, G), action(0x22, TWO_G)],
+        };
         assert_eq!(
-            transaction_id(&instance(&[])).to_string(),
-            "c5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470"
-        );
-        assert_eq!(
-            transaction_id(&instance(&[Digest::default()])).to_string(),
-            "290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e563"
+            transaction_id(&instance).to_string(),
+            "340bb3634485895ba48fd10949c6ab0e563822125ac0145816fdc78bd98d5953"
         );
     }
 }
