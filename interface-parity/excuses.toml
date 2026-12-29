@@ -190,7 +190,7 @@ id = "adapter-client-feature-solana"
 pair = "pa-evm/cargo:anoma-pa-evm-bindings ↔ anoma-pa-solana-client/cargo:anoma-pa-solana-bindings"
 key = "package feature solana"
 evm = []
-solana = ["[\"dep:anchor\", \"dep:solana-instruction\", \"dep:solana-message\", \"dep:solana-pubkey\", \"dep:solana-sdk-ids\", \"dep:serde_json\", \"dep:solana-cluster-type\"]"]
+solana = ["[]"]
 reason = "anoma/dos-pm#160: an optional feature of the Solana crate; the EVM crate has none. The Solana SDK crates. Without it, a consumer that needs only the wire formats and the Merkle helpers does not build them."
 
 [[excuse]]
@@ -198,7 +198,7 @@ id = "adapter-client-feature-arm"
 pair = "pa-evm/cargo:anoma-pa-evm-bindings ↔ anoma-pa-solana-client/cargo:anoma-pa-solana-bindings"
 key = "package feature arm"
 evm = []
-solana = ["[\"solana\", \"dep:anoma-rm-risc0\", \"dep:risc0-zkvm\"]"]
+solana = ["[\"solana\"]"]
 reason = "anoma/dos-pm#160: an optional feature of the Solana crate; the EVM crate has none. The conversion of a proven ARM transaction. A consumer that settles nothing does not build the RISC Zero crates."
 
 [[excuse]]
@@ -206,7 +206,7 @@ id = "adapter-client-feature-rpc"
 pair = "pa-evm/cargo:anoma-pa-evm-bindings ↔ anoma-pa-solana-client/cargo:anoma-pa-solana-bindings"
 key = "package feature rpc"
 evm = []
-solana = ["[\"solana\", \"arm\", \"dep:solana-rpc-client\", \"dep:solana-rpc-client-api\", \"dep:solana-signature\", \"dep:solana-transaction\", \"dep:solana-transaction-error\", \"dep:base64\", \"dep:thiserror\", \"dep:dotenvy\", \"dep:url\"]"]
+solana = ["[\"solana\", \"arm\"]"]
 reason = "anoma/dos-pm#160: an optional feature of the Solana crate; the EVM crate has none. Everything that uses the network. A consumer that only builds instructions does not build an RPC client."
 
 [[excuse]]
@@ -214,7 +214,7 @@ id = "adapter-client-feature-estimate"
 pair = "pa-evm/cargo:anoma-pa-evm-bindings ↔ anoma-pa-solana-client/cargo:anoma-pa-solana-bindings"
 key = "package feature estimate"
 evm = []
-solana = ["[\"rpc\", \"dep:litesvm\", \"dep:agave-feature-set\", \"dep:solana-program-runtime\", \"dep:solana-account\", \"dep:solana-clock\", \"dep:solana-feature-gate-interface\", \"dep:tokio\"]"]
+solana = ["[\"rpc\"]"]
 reason = "anoma/dos-pm#160: an optional feature of the Solana crate; the EVM crate has none. The settlement estimate before a proof, which runs the program locally. Only a consumer that estimates builds the local Solana runtime."
 
 [[excuse]]
@@ -230,7 +230,7 @@ id = "forwarder-client-feature-solana"
 pair = "anomapay-erc20-forwarder/cargo:anomapay-erc20-forwarder-bindings ↔ anomapay-spl-token-forwarder/cargo:anomapay-spl-token-forwarder-bindings"
 key = "package feature solana"
 evm = []
-solana = ["[\"anoma-pa-solana-client/solana\", \"dep:solana-cluster-type\", \"dep:solana-compute-budget-interface\", \"dep:solana-ed25519-program\", \"dep:solana-instruction\", \"dep:solana-pubkey\", \"dep:solana-sdk-ids\", \"dep:spl-associated-token-account-interface\", \"dep:spl-token-interface\"]"]
+solana = ["[\"anoma-pa-solana-client/solana\"]"]
 reason = "anoma/dos-pm#160: an optional feature of the Solana crate; the EVM crate has none. The Solana SDK crates. Without it, a consumer that needs only the wire formats does not build them."
 
 [[excuse]]
@@ -238,7 +238,7 @@ id = "forwarder-client-feature-rpc"
 pair = "anomapay-erc20-forwarder/cargo:anomapay-erc20-forwarder-bindings ↔ anomapay-spl-token-forwarder/cargo:anomapay-spl-token-forwarder-bindings"
 key = "package feature rpc"
 evm = []
-solana = ["[\"solana\", \"anoma-pa-solana-client/rpc\", \"dep:solana-message\", \"dep:solana-rpc-client\", \"dep:solana-rpc-client-api\", \"dep:solana-signature\", \"dep:solana-transaction\", \"dep:solana-transaction-error\", \"dep:thiserror\"]"]
+solana = ["[\"solana\", \"anoma-pa-solana-client/rpc\"]"]
 reason = "anoma/dos-pm#160: an optional feature of the Solana crate; the EVM crate has none. Everything that uses the network. A consumer that only builds instructions does not build an RPC client."
 
 [[excuse]]
