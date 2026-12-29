@@ -19,12 +19,21 @@ impl Surface {
         values.sort();
     }
 
+    /// Records `value` under `key` unless it is there already: a definition
+    /// met again, such as a struct's wherever the ABI uses it, is one item.
+    pub fn insert_once(&mut self, key: impl Into<String>, value: impl Into<String>) {
+        let value = value.into();
+        let values = self.items.entry(key.into()).or_default();
+        if !values.contains(&value) {
+            values.push(value);
+            values.sort();
+        }
+    }
+
     /// Records the item under `key` as present: its one value is its
     /// presence, so recording it again changes nothing.
     pub fn insert_present(&mut self, key: impl Into<String>) {
-        self.items
-            .entry(key.into())
-            .or_insert_with(|| vec!["present".to_owned()]);
+        self.insert_once(key, "present");
     }
 
     /// Records that the item under `key` belongs to the one under `parent`.
@@ -118,6 +127,14 @@ impl Line {
     fn one_sided(&self) -> bool {
         matches!(self.outcome(), Outcome::OnlyEvm | Outcome::OnlySolana)
     }
+
+    /// Whether the line is a dependency of a kind (normal, dev or build)
+    /// that only one side has: two chains need different crates, so it says
+    /// nothing about parity. One both sides have still compares, so a shared
+    /// crate's version cannot fall behind unseen.
+    pub fn one_sided_dependency(&self) -> bool {
+        self.key.starts_with("package dependency ") && self.one_sided()
+    }
 }
 
 /// One line per key found on either side.
@@ -201,6 +218,32 @@ mod tests {
             s.insert(*k, *v);
         }
         s
+    }
+
+    #[test]
+    fn a_dependency_of_both_sides_is_not_one_sided() {
+        let evm = surface(&[
+            ("file other.json#/chainId", "1"),
+            ("package dependency alloy normal", "req=^2"),
+            ("package dependency arm normal", "req=^2.1"),
+        ]);
+        let solana = surface(&[
+            ("package dependency anchor-lang normal", "req=^1"),
+            ("package dependency arm normal", "req=^2.0"),
+        ]);
+        let lines = compare("E ↔ S", &evm, &solana);
+        let found: Vec<(&str, Outcome)> = lines
+            .iter()
+            .filter(|l| !l.one_sided_dependency())
+            .map(|l| (l.key.as_str(), l.outcome()))
+            .collect();
+        assert_eq!(
+            found,
+            [
+                ("file other.json#/chainId", Outcome::OnlyEvm),
+                ("package dependency arm normal", Outcome::Differs),
+            ]
+        );
     }
 
     #[test]

@@ -106,22 +106,6 @@ solana = []
 reason = "anoma/dos-pm#142: the view function `paused` of the EVM adapter. The Solana program has no instruction for it; its client answers it with `ProtocolAdapterInstance::paused` (anoma-pa-solana-client, `contract`), read from the adapter's state account."
 
 [[excuse]]
-id = "adapter-read-risc-zero-verifier-router"
-pair = "pa-evm/crates/bindings/src/generated/protocol_adapter.rs ↔ solana-protocol-adapter/solana-pa-prototype/idl/protocol_adapter.json"
-key = "fn risc_zero_verifier_router"
-evm = ["() -> address"]
-solana = []
-reason = "anoma/dos-pm#142: the view function `RISC_ZERO_VERIFIER_ROUTER` of the EVM adapter. The Solana program has no instruction for it; its client answers it with `ProtocolAdapterInstance::risc_zero_verifier_router` (anoma-pa-solana-client, `contract`), read from the adapter's state account."
-
-[[excuse]]
-id = "adapter-read-risc-zero-verifier-selector"
-pair = "pa-evm/crates/bindings/src/generated/protocol_adapter.rs ↔ solana-protocol-adapter/solana-pa-prototype/idl/protocol_adapter.json"
-key = "fn risc_zero_verifier_selector"
-evm = ["() -> bytes4"]
-solana = []
-reason = "anoma/dos-pm#142: the view function `RISC_ZERO_VERIFIER_SELECTOR` of the EVM adapter. The Solana program has no instruction for it; its client answers it with `ProtocolAdapterInstance::risc_zero_verifier_selector` (anoma-pa-solana-client, `contract`), read from the adapter's state account."
-
-[[excuse]]
 id = "forwarder-read-get-logic-ref"
 pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/erc20_forwarder.rs ↔ anomapay-spl-token-forwarder/crates/client/idls/spl_token_forwarder.json"
 key = "fn get_logic_ref"
@@ -192,3 +176,11 @@ key = "file idls/README.md"
 evm = []
 solana = ["sha256 40f9437b8afa217b59a8f902e29361dd5df9d624ac5b4cbded6209b2d5eb1089"]
 reason = "anoma/dos-pm#158: a README explaining the two IDL files beside it. The Solana client is generated from IDL files it ships. The EVM bindings are generated from ABIs that end up inside the generated code, so they ship no such files and no README for them."
+
+[[excuse]]
+id = "adapter-require-active-risc-zero-verifier"
+pair = "pa-evm/crates/bindings/src/generated/protocol_adapter.rs ↔ solana-protocol-adapter/solana-pa-prototype/idl/protocol_adapter.json"
+key = "fn require_active_risc_zero_verifier"
+evm = ["()"]
+solana = []
+reason = "pa-evm's upgrade scripts call this function on the new implementation, and its initializer calls it. On Solana the new code runs only from the slot after the upgrade, so the upgrade cannot call it. The adapter's upgrade script (`scripts/ops.sh upgrade`) reads the router's entry for the new build's selector instead, and stops when there is no verifier or it is paused; `initialize` makes the same check on chain."
