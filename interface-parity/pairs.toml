@@ -11,11 +11,11 @@ solana = "anomapay-spl-token-forwarder"
 
 [[package]]
 evm = "pa-evm/cargo:anoma-pa-evm-bindings"
-solana = "anoma-pa-solana-client/cargo:anoma-pa-solana-client"
+solana = "anoma-pa-solana-client/cargo:anoma-pa-solana-bindings"
 
 [[package]]
 evm = "anomapay-erc20-forwarder/cargo:anomapay-erc20-forwarder-bindings"
-solana = "anomapay-spl-token-forwarder/cargo:anomapay-spl-token-forwarder-client"
+solana = "anomapay-spl-token-forwarder/cargo:anomapay-spl-token-forwarder-bindings"
 
 # An EVM contract's ABI (as its bindings embed it) and the Solana program's
 # Anchor IDL (as its repository commits it), compared entry by entry.

@@ -7,7 +7,7 @@ pair = "pa-evm/crates/bindings/src/generated/protocol_adapter.rs ↔ solana-prot
 key = "fn latest_commitment_tree_root"
 evm = ["() -> bytes32"]
 solana = []
-reason = "anoma/dos-pm#142: the view function `latestCommitmentTreeRoot` of the EVM adapter. The Solana program has no instruction for it; its client answers it with `ProtocolAdapterInstance::latest_commitment_tree_root` (anoma-pa-solana-client, `contract`), read from the adapter's state account."
+reason = "anoma/dos-pm#142: the view function `latestCommitmentTreeRoot` of the EVM adapter. The Solana program has no instruction for it; its client answers it with `ProtocolAdapterInstance::latest_commitment_tree_root` (anoma-pa-solana-bindings, `contract`), read from the adapter's state account."
 
 [[excuse]]
 id = "adapter-read-is-commitment-tree-root-historical"
@@ -15,7 +15,7 @@ pair = "pa-evm/crates/bindings/src/generated/protocol_adapter.rs ↔ solana-prot
 key = "fn is_commitment_tree_root_historical"
 evm = ["(root: bytes32) -> bool"]
 solana = []
-reason = "anoma/dos-pm#142: the view function `isCommitmentTreeRootHistorical` of the EVM adapter. The Solana program has no instruction for it; its client answers it with `ProtocolAdapterInstance::is_commitment_tree_root_historical` (anoma-pa-solana-client, `contract`), read from the root's marker account (the tree's initial root, the padding leaf, has none and is historical)."
+reason = "anoma/dos-pm#142: the view function `isCommitmentTreeRootHistorical` of the EVM adapter. The Solana program has no instruction for it; its client answers it with `ProtocolAdapterInstance::is_commitment_tree_root_historical` (anoma-pa-solana-bindings, `contract`), read from the root's marker account (the tree's initial root, the padding leaf, has none and is historical)."
 
 [[excuse]]
 id = "adapter-read-commitment-count"
@@ -23,7 +23,7 @@ pair = "pa-evm/crates/bindings/src/generated/protocol_adapter.rs ↔ solana-prot
 key = "fn commitment_count"
 evm = ["() -> u256"]
 solana = []
-reason = "anoma/dos-pm#142: the view function `commitmentCount` of the EVM adapter. The Solana program has no instruction for it; its client answers it with `ProtocolAdapterInstance::commitment_count` (anoma-pa-solana-client, `contract`), read from the adapter's state account."
+reason = "anoma/dos-pm#142: the view function `commitmentCount` of the EVM adapter. The Solana program has no instruction for it; its client answers it with `ProtocolAdapterInstance::commitment_count` (anoma-pa-solana-bindings, `contract`), read from the adapter's state account."
 
 [[excuse]]
 id = "adapter-read-commitment-tree-depth"
@@ -31,7 +31,7 @@ pair = "pa-evm/crates/bindings/src/generated/protocol_adapter.rs ↔ solana-prot
 key = "fn commitment_tree_depth"
 evm = ["() -> u8"]
 solana = []
-reason = "anoma/dos-pm#142: the view function `commitmentTreeDepth` of the EVM adapter. The Solana program has no instruction for it; its client answers it with `ProtocolAdapterInstance::commitment_tree_depth` (anoma-pa-solana-client, `contract`), read from the adapter's state account."
+reason = "anoma/dos-pm#142: the view function `commitmentTreeDepth` of the EVM adapter. The Solana program has no instruction for it; its client answers it with `ProtocolAdapterInstance::commitment_tree_depth` (anoma-pa-solana-bindings, `contract`), read from the adapter's state account."
 
 [[excuse]]
 id = "adapter-read-commitment-tree-capacity"
@@ -39,7 +39,7 @@ pair = "pa-evm/crates/bindings/src/generated/protocol_adapter.rs ↔ solana-prot
 key = "fn commitment_tree_capacity"
 evm = ["() -> u256"]
 solana = []
-reason = "anoma/dos-pm#142: the view function `commitmentTreeCapacity` of the EVM adapter. The Solana program has no instruction for it; its client answers it with `ProtocolAdapterInstance::commitment_tree_capacity` (anoma-pa-solana-client, `contract`), read from the adapter's state account."
+reason = "anoma/dos-pm#142: the view function `commitmentTreeCapacity` of the EVM adapter. The Solana program has no instruction for it; its client answers it with `ProtocolAdapterInstance::commitment_tree_capacity` (anoma-pa-solana-bindings, `contract`), read from the adapter's state account."
 
 [[excuse]]
 id = "adapter-read-commitment-tree-left-siblings"
@@ -47,7 +47,7 @@ pair = "pa-evm/crates/bindings/src/generated/protocol_adapter.rs ↔ solana-prot
 key = "fn commitment_tree_left_siblings"
 evm = ["() -> vec<bytes32>"]
 solana = []
-reason = "anoma/dos-pm#142: the view function `commitmentTreeLeftSiblings` of the EVM adapter. The Solana program has no instruction for it; its client answers it with `ProtocolAdapterInstance::commitment_tree_left_siblings` (anoma-pa-solana-client, `contract`), read from the adapter's state account."
+reason = "anoma/dos-pm#142: the view function `commitmentTreeLeftSiblings` of the EVM adapter. The Solana program has no instruction for it; its client answers it with `ProtocolAdapterInstance::commitment_tree_left_siblings` (anoma-pa-solana-bindings, `contract`), read from the adapter's state account."
 
 [[excuse]]
 id = "adapter-read-commitment-tree-empty-subtree-roots"
@@ -55,7 +55,7 @@ pair = "pa-evm/crates/bindings/src/generated/protocol_adapter.rs ↔ solana-prot
 key = "fn commitment_tree_empty_subtree_roots"
 evm = ["() -> vec<bytes32>"]
 solana = []
-reason = "anoma/dos-pm#142: the view function `commitmentTreeEmptySubtreeRoots` of the EVM adapter. The Solana program has no instruction for it; its client answers it with `ProtocolAdapterInstance::commitment_tree_empty_subtree_roots` (anoma-pa-solana-client, `contract`), read from the adapter's state account."
+reason = "anoma/dos-pm#142: the view function `commitmentTreeEmptySubtreeRoots` of the EVM adapter. The Solana program has no instruction for it; its client answers it with `ProtocolAdapterInstance::commitment_tree_empty_subtree_roots` (anoma-pa-solana-bindings, `contract`), read from the adapter's state account."
 
 [[excuse]]
 id = "adapter-read-is-nullifier-contained"
@@ -63,7 +63,7 @@ pair = "pa-evm/crates/bindings/src/generated/protocol_adapter.rs ↔ solana-prot
 key = "fn is_nullifier_contained"
 evm = ["(nullifier: bytes32) -> bool"]
 solana = []
-reason = "anoma/dos-pm#142: the view function `isNullifierContained` of the EVM adapter. The Solana program has no instruction for it; its client answers it with `ProtocolAdapterInstance::is_nullifier_contained` (anoma-pa-solana-client, `contract`), read from the nullifier's marker account."
+reason = "anoma/dos-pm#142: the view function `isNullifierContained` of the EVM adapter. The Solana program has no instruction for it; its client answers it with `ProtocolAdapterInstance::is_nullifier_contained` (anoma-pa-solana-bindings, `contract`), read from the nullifier's marker account."
 
 [[excuse]]
 id = "adapter-read-is-logic-ref-denied"
@@ -71,7 +71,7 @@ pair = "pa-evm/crates/bindings/src/generated/protocol_adapter.rs ↔ solana-prot
 key = "fn is_logic_ref_denied"
 evm = ["(logic_ref: bytes32, consumed: bool) -> bool"]
 solana = []
-reason = "anoma/dos-pm#142: the view function `isLogicRefDenied` of the EVM adapter. The Solana program has no instruction for it; its client answers it with `ProtocolAdapterInstance::is_logic_ref_denied` (anoma-pa-solana-client, `contract`), read from the denylists in the adapter's state account."
+reason = "anoma/dos-pm#142: the view function `isLogicRefDenied` of the EVM adapter. The Solana program has no instruction for it; its client answers it with `ProtocolAdapterInstance::is_logic_ref_denied` (anoma-pa-solana-bindings, `contract`), read from the denylists in the adapter's state account."
 
 [[excuse]]
 id = "adapter-read-get-kind-tree-root"
@@ -79,7 +79,7 @@ pair = "pa-evm/crates/bindings/src/generated/protocol_adapter.rs ↔ solana-prot
 key = "fn get_kind_tree_root"
 evm = ["() -> bytes32"]
 solana = []
-reason = "anoma/dos-pm#142: the view function `getKindTreeRoot` of the EVM adapter. The Solana program has no instruction for it; its client answers it with `ProtocolAdapterInstance::get_kind_tree_root` (anoma-pa-solana-client, `contract`), read from the adapter's state account."
+reason = "anoma/dos-pm#142: the view function `getKindTreeRoot` of the EVM adapter. The Solana program has no instruction for it; its client answers it with `ProtocolAdapterInstance::get_kind_tree_root` (anoma-pa-solana-bindings, `contract`), read from the adapter's state account."
 
 [[excuse]]
 id = "adapter-read-empty-kind-tree-root"
@@ -87,7 +87,7 @@ pair = "pa-evm/crates/bindings/src/generated/protocol_adapter.rs ↔ solana-prot
 key = "fn empty_kind_tree_root"
 evm = ["() -> bytes32"]
 solana = []
-reason = "anoma/dos-pm#142: the view function `EMPTY_KIND_TREE_ROOT` of the EVM adapter. The Solana program has no instruction for it; its client answers it with `ProtocolAdapterInstance::empty_kind_tree_root` (anoma-pa-solana-client, `contract`), read from the IDL constant `EMPTY_KIND_TREE_ROOT`."
+reason = "anoma/dos-pm#142: the view function `EMPTY_KIND_TREE_ROOT` of the EVM adapter. The Solana program has no instruction for it; its client answers it with `ProtocolAdapterInstance::empty_kind_tree_root` (anoma-pa-solana-bindings, `contract`), read from the IDL constant `EMPTY_KIND_TREE_ROOT`."
 
 [[excuse]]
 id = "adapter-read-owner"
@@ -95,7 +95,7 @@ pair = "pa-evm/crates/bindings/src/generated/protocol_adapter.rs ↔ solana-prot
 key = "fn owner"
 evm = ["() -> address"]
 solana = []
-reason = "anoma/dos-pm#142: the view function `owner` of the EVM adapter. The Solana program has no instruction for it; its client answers it with `ProtocolAdapterInstance::owner` (anoma-pa-solana-client, `contract`), read from the adapter's state account."
+reason = "anoma/dos-pm#142: the view function `owner` of the EVM adapter. The Solana program has no instruction for it; its client answers it with `ProtocolAdapterInstance::owner` (anoma-pa-solana-bindings, `contract`), read from the adapter's state account."
 
 [[excuse]]
 id = "adapter-read-paused"
@@ -103,7 +103,7 @@ pair = "pa-evm/crates/bindings/src/generated/protocol_adapter.rs ↔ solana-prot
 key = "fn paused"
 evm = ["() -> bool"]
 solana = []
-reason = "anoma/dos-pm#142: the view function `paused` of the EVM adapter. The Solana program has no instruction for it; its client answers it with `ProtocolAdapterInstance::paused` (anoma-pa-solana-client, `contract`), read from the adapter's state account."
+reason = "anoma/dos-pm#142: the view function `paused` of the EVM adapter. The Solana program has no instruction for it; its client answers it with `ProtocolAdapterInstance::paused` (anoma-pa-solana-bindings, `contract`), read from the adapter's state account."
 
 [[excuse]]
 id = "forwarder-read-get-logic-ref"
@@ -111,7 +111,7 @@ pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/erc20_forwarder.r
 key = "fn get_logic_ref"
 evm = ["() -> bytes32"]
 solana = []
-reason = "anoma/dos-pm#143: the view function `getLogicRef` of the EVM forwarder. The Solana program has no instruction for it; its client answers it with `SplTokenForwarderInstance::get_logic_ref` (anomapay-spl-token-forwarder-client, `contract`), read from the forwarder's config account."
+reason = "anoma/dos-pm#143: the view function `getLogicRef` of the EVM forwarder. The Solana program has no instruction for it; its client answers it with `SplTokenForwarderInstance::get_logic_ref` (anomapay-spl-token-forwarder-bindings, `contract`), read from the forwarder's config account."
 
 [[excuse]]
 id = "forwarder-read-get-protocol-adapter"
@@ -119,7 +119,7 @@ pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/erc20_forwarder.r
 key = "fn get_protocol_adapter"
 evm = ["() -> address"]
 solana = []
-reason = "anoma/dos-pm#143: the view function `getProtocolAdapter` of the EVM forwarder. The Solana program has no instruction for it; its client answers it with `SplTokenForwarderInstance::get_protocol_adapter` (anomapay-spl-token-forwarder-client, `contract`), read from the forwarder's config account."
+reason = "anoma/dos-pm#143: the view function `getProtocolAdapter` of the EVM forwarder. The Solana program has no instruction for it; its client answers it with `SplTokenForwarderInstance::get_protocol_adapter` (anomapay-spl-token-forwarder-bindings, `contract`), read from the forwarder's config account."
 
 [[excuse]]
 id = "forwarder-read-owner"
@@ -127,7 +127,7 @@ pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/erc20_forwarder.r
 key = "fn owner"
 evm = ["() -> address"]
 solana = []
-reason = "anoma/dos-pm#143: the view function `owner` of the EVM forwarder. The Solana program has no instruction for it; its client answers it with `SplTokenForwarderInstance::owner` (anomapay-spl-token-forwarder-client, `contract`), read from the forwarder's config account."
+reason = "anoma/dos-pm#143: the view function `owner` of the EVM forwarder. The Solana program has no instruction for it; its client answers it with `SplTokenForwarderInstance::owner` (anomapay-spl-token-forwarder-bindings, `contract`), read from the forwarder's config account."
 
 [[excuse]]
 id = "emergency-forwarder-read-get-logic-ref"
@@ -135,7 +135,7 @@ pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/emergency_migrati
 key = "fn get_logic_ref"
 evm = ["() -> bytes32"]
 solana = []
-reason = "anoma/dos-pm#143: the view function `getLogicRef` of the EVM emergency-migrating forwarder. The Solana program has no instruction for it; its client answers it with `EmergencyMigratingSplTokenForwarderInstance::get_logic_ref` (anomapay-spl-token-forwarder-client, `contract`), read from the forwarder's config account."
+reason = "anoma/dos-pm#143: the view function `getLogicRef` of the EVM emergency-migrating forwarder. The Solana program has no instruction for it; its client answers it with `EmergencyMigratingSplTokenForwarderInstance::get_logic_ref` (anomapay-spl-token-forwarder-bindings, `contract`), read from the forwarder's config account."
 
 [[excuse]]
 id = "emergency-forwarder-read-get-protocol-adapter"
@@ -143,7 +143,7 @@ pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/emergency_migrati
 key = "fn get_protocol_adapter"
 evm = ["() -> address"]
 solana = []
-reason = "anoma/dos-pm#143: the view function `getProtocolAdapter` of the EVM emergency-migrating forwarder. The Solana program has no instruction for it; its client answers it with `EmergencyMigratingSplTokenForwarderInstance::get_protocol_adapter` (anomapay-spl-token-forwarder-client, `contract`), read from the forwarder's config account."
+reason = "anoma/dos-pm#143: the view function `getProtocolAdapter` of the EVM emergency-migrating forwarder. The Solana program has no instruction for it; its client answers it with `EmergencyMigratingSplTokenForwarderInstance::get_protocol_adapter` (anomapay-spl-token-forwarder-bindings, `contract`), read from the forwarder's config account."
 
 [[excuse]]
 id = "emergency-forwarder-read-owner"
@@ -151,7 +151,7 @@ pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/emergency_migrati
 key = "fn owner"
 evm = ["() -> address"]
 solana = []
-reason = "anoma/dos-pm#143: the view function `owner` of the EVM emergency-migrating forwarder. The Solana program has no instruction for it; its client answers it with `EmergencyMigratingSplTokenForwarderInstance::owner` (anomapay-spl-token-forwarder-client, `contract`), read from the forwarder's config account."
+reason = "anoma/dos-pm#143: the view function `owner` of the EVM emergency-migrating forwarder. The Solana program has no instruction for it; its client answers it with `EmergencyMigratingSplTokenForwarderInstance::owner` (anomapay-spl-token-forwarder-bindings, `contract`), read from the forwarder's config account."
 
 [[excuse]]
 id = "emergency-forwarder-read-is-logic-ref-vulnerable"
@@ -159,7 +159,7 @@ pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/emergency_migrati
 key = "fn is_logic_ref_vulnerable"
 evm = ["(logic_ref: bytes32) -> bool"]
 solana = []
-reason = "anoma/dos-pm#143: the view function `isLogicRefVulnerable` of the EVM emergency-migrating forwarder. The Solana program has no instruction for it; its client answers it with `EmergencyMigratingSplTokenForwarderInstance::is_logic_ref_vulnerable` (anomapay-spl-token-forwarder-client, `contract`), read from the build's vulnerable logic refs account."
+reason = "anoma/dos-pm#143: the view function `isLogicRefVulnerable` of the EVM emergency-migrating forwarder. The Solana program has no instruction for it; its client answers it with `EmergencyMigratingSplTokenForwarderInstance::is_logic_ref_vulnerable` (anomapay-spl-token-forwarder-bindings, `contract`), read from the build's vulnerable logic refs account."
 
 [[excuse]]
 id = "emergency-forwarder-read-is-nullifier-migrated"
@@ -167,11 +167,11 @@ pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/emergency_migrati
 key = "fn is_nullifier_migrated"
 evm = ["(nullifier: bytes32) -> bool"]
 solana = []
-reason = "anoma/dos-pm#143: the view function `isNullifierMigrated` of the EVM emergency-migrating forwarder. The Solana program has no instruction for it; its client answers it with `EmergencyMigratingSplTokenForwarderInstance::is_nullifier_migrated` (anomapay-spl-token-forwarder-client, `contract`), read from the nullifier's migration record."
+reason = "anoma/dos-pm#143: the view function `isNullifierMigrated` of the EVM emergency-migrating forwarder. The Solana program has no instruction for it; its client answers it with `EmergencyMigratingSplTokenForwarderInstance::is_nullifier_migrated` (anomapay-spl-token-forwarder-bindings, `contract`), read from the nullifier's migration record."
 
 [[excuse]]
 id = "adapter-client-file-idls-readme-md"
-pair = "pa-evm/cargo:anoma-pa-evm-bindings ↔ anoma-pa-solana-client/cargo:anoma-pa-solana-client"
+pair = "pa-evm/cargo:anoma-pa-evm-bindings ↔ anoma-pa-solana-client/cargo:anoma-pa-solana-bindings"
 key = "file idls/README.md"
 evm = []
 solana = ["sha256 40f9437b8afa217b59a8f902e29361dd5df9d624ac5b4cbded6209b2d5eb1089"]
