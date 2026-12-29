@@ -230,7 +230,7 @@ id = "forwarder-client-feature-solana"
 pair = "anomapay-erc20-forwarder/cargo:anomapay-erc20-forwarder-bindings ↔ anomapay-spl-token-forwarder/cargo:anomapay-spl-token-forwarder-bindings"
 key = "package feature solana"
 evm = []
-solana = ["[\"anoma-pa-solana-client/solana\"]"]
+solana = ["[\"anoma-pa-solana-bindings/solana\"]"]
 reason = "anoma/dos-pm#160: an optional feature of the Solana crate; the EVM crate has none. The Solana SDK crates. Without it, a consumer that needs only the wire formats does not build them."
 
 [[excuse]]
@@ -238,7 +238,7 @@ id = "forwarder-client-feature-rpc"
 pair = "anomapay-erc20-forwarder/cargo:anomapay-erc20-forwarder-bindings ↔ anomapay-spl-token-forwarder/cargo:anomapay-spl-token-forwarder-bindings"
 key = "package feature rpc"
 evm = []
-solana = ["[\"solana\", \"anoma-pa-solana-client/rpc\"]"]
+solana = ["[\"solana\", \"anoma-pa-solana-bindings/rpc\"]"]
 reason = "anoma/dos-pm#160: an optional feature of the Solana crate; the EVM crate has none. Everything that uses the network. A consumer that only builds instructions does not build an RPC client."
 
 [[excuse]]
@@ -1286,7 +1286,7 @@ id = "forwarder-client-addresses-spl-token-forwarder-address-fn"
 pair = "anomapay-erc20-forwarder/cargo:anomapay-erc20-forwarder-bindings ↔ anomapay-spl-token-forwarder/cargo:anomapay-spl-token-forwarder-bindings"
 key = "rust crate::addresses::spl_token_forwarder_address fn"
 evm = []
-solana = ["pub fn crate::addresses::spl_token_forwarder_address(environment: anoma_pa_solana_client::addresses::Environment, cluster: &solana_cluster_type::ClusterType) -> core::option::Option<solana_address::Address>"]
+solana = ["pub fn crate::addresses::spl_token_forwarder_address(environment: anoma_pa_solana_bindings::addresses::Environment, cluster: &solana_cluster_type::ClusterType) -> core::option::Option<solana_address::Address>"]
 reason = "anoma/dos-pm#158: the same function under the chain's token standard, `erc20_forwarder_address` on EVM and `spl_token_forwarder_address` on Solana."
 
 [[excuse]]
@@ -1294,7 +1294,7 @@ id = "forwarder-client-addresses-spl-token-forwarder-deployments-map-fn"
 pair = "anomapay-erc20-forwarder/cargo:anomapay-erc20-forwarder-bindings ↔ anomapay-spl-token-forwarder/cargo:anomapay-spl-token-forwarder-bindings"
 key = "rust crate::addresses::spl_token_forwarder_deployments_map fn"
 evm = []
-solana = ["pub fn crate::addresses::spl_token_forwarder_deployments_map(environment: anoma_pa_solana_client::addresses::Environment) -> alloc::vec::Vec<(solana_cluster_type::ClusterType, solana_address::Address)>"]
+solana = ["pub fn crate::addresses::spl_token_forwarder_deployments_map(environment: anoma_pa_solana_bindings::addresses::Environment) -> alloc::vec::Vec<(solana_cluster_type::ClusterType, solana_address::Address)>"]
 reason = "anoma/dos-pm#158: the same function under the chain's token standard, `erc20_forwarder_deployments_map` on EVM and `spl_token_forwarder_deployments_map` on Solana."
 
 [[excuse]]
@@ -1374,7 +1374,7 @@ id = "forwarder-client-contract-spl-token-forwarder-fn"
 pair = "anomapay-erc20-forwarder/cargo:anomapay-erc20-forwarder-bindings ↔ anomapay-spl-token-forwarder/cargo:anomapay-spl-token-forwarder-bindings"
 key = "rust crate::contract::spl_token_forwarder fn"
 evm = []
-solana = ["pub async fn crate::contract::spl_token_forwarder(rpc: &solana_rpc_client::nonblocking::rpc_client::RpcClient, environment: anoma_pa_solana_client::addresses::Environment) -> crate::error::BindingsResult<crate::contract::SplTokenForwarderInstance<'_>>"]
+solana = ["pub async fn crate::contract::spl_token_forwarder(rpc: &solana_rpc_client::nonblocking::rpc_client::RpcClient, environment: anoma_pa_solana_bindings::addresses::Environment) -> crate::error::BindingsResult<crate::contract::SplTokenForwarderInstance<'_>>"]
 reason = "anoma/dos-pm#158: the same function under the chain's token standard, `erc20_forwarder` on EVM and `spl_token_forwarder` on Solana."
 
 [[excuse]]
@@ -1743,7 +1743,7 @@ pair = "forwarder-bases (unpaired)"
 key = "repository"
 evm = ["published"]
 solana = []
-reason = "anoma/dos-pm#152: the base contracts and interfaces that several EVM forwarders share. Solana has one production forwarder, which makes the caller check itself."
+reason = "anoma/dos-pm#152: the base contracts and interfaces that several EVM forwarders share. Solana has one production forwarder, which takes the shared caller check from the adapter's crate."
 
 [[excuse]]
 id = "unpaired-npm-pa-solana-client-package"
@@ -1775,7 +1775,7 @@ pair = "forwarder-bases/cargo:anoma-forwarder-bases-bindings (unpaired)"
 key = "package"
 evm = ["published"]
 solana = []
-reason = "anoma/dos-pm#152: the base contracts and interfaces that several EVM forwarders share. Solana has one production forwarder, which makes the caller check itself."
+reason = "anoma/dos-pm#152: the base contracts and interfaces that several EVM forwarders share. Solana has one production forwarder, which takes the shared caller check from the adapter's crate."
 
 [[excuse]]
 id = "unpaired-cargo-protocol-adapter-package"
@@ -1800,3 +1800,19 @@ key = "fn reinitialize"
 evm = []
 solana = ["(logic_ref: bytes32)"]
 reason = "anoma/dos-pm#155: the owner's change of the logic ref after an upgrade. It runs only when a build raises `CONFIG_VERSION`. An EVM release that needs it adds such a function."
+
+[[excuse]]
+id = "forwarder-fn-get-implementation"
+pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/erc20_forwarder.rs ↔ anomapay-spl-token-forwarder/crates/client/idls/spl_token_forwarder.json"
+key = "fn get_implementation"
+evm = ["() -> address"]
+solana = []
+reason = "anoma/dos-pm#155: the address of the code behind the proxy. The Solana program has no proxy; its client answers with `SplTokenForwarderInstance::get_implementation` (anomapay-spl-token-forwarder-bindings, `contract`), the hash of the code the program runs."
+
+[[excuse]]
+id = "emergency-forwarder-fn-get-implementation"
+pair = "anomapay-erc20-forwarder/crates/bindings/src/generated/emergency_migrating_erc20_forwarder.rs ↔ anomapay-spl-token-forwarder/crates/client/idls/emergency_migrating_spl_token_forwarder.json"
+key = "fn get_implementation"
+evm = ["() -> address"]
+solana = []
+reason = "anoma/dos-pm#155: the address of the code behind the proxy. The Solana program has no proxy; its client answers with `EmergencyMigratingSplTokenForwarderInstance::get_implementation` (anomapay-spl-token-forwarder-bindings, `contract`), the hash of the code the program runs."
