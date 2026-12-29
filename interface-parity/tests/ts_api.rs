@@ -26,7 +26,7 @@ fn an_npm_package_is_built_then_its_exports_and_packed_files_are_items() {
         "ts Deployment InterfaceDeclaration = InterfaceDeclaration Deployment",
         "ts Deployment.chainId InterfaceDeclaration = InterfaceDeclaration Deployment.chainId: string",
         "ts VERSION VariableDeclaration = VariableDeclaration VERSION: \"1.0.0\"",
-        "file deployments.json#/production = []",
+        "file deployments.json = present",
         "file package.json#/name = \"@fixture/solana-client\"",
     ] {
         assert!(

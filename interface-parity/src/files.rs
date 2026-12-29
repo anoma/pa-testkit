@@ -24,12 +24,13 @@ const CARGO_DESCRIPTIONS: &[&str] = &[
 ];
 
 /// The key under which a file that describes the package rather than ships
-/// with it compares, by presence: cargo's `descriptions`, and a readme (any
+/// with it compares, by presence: cargo's `descriptions`, a readme (any
 /// root file whose name starts with `README`, in any case, as npm counts
-/// one). Their content cannot match across two repositories, and the
-/// manifest compares field by field elsewhere. None for any other file.
+/// one), and a `deployments.json` record. Their content cannot match across
+/// two repositories or two chains, and the manifest compares field by field
+/// elsewhere. None for any other file.
 fn description_key(path: &str, descriptions: &[&str]) -> Option<String> {
-    if descriptions.contains(&path) {
+    if descriptions.contains(&path) || path.rsplit('/').next() == Some("deployments.json") {
         Some(format!("file {path}"))
     } else if !path.contains('/') && path.to_ascii_uppercase().starts_with("README") {
         Some("file README".to_owned())
@@ -216,6 +217,29 @@ mod tests {
         assert_eq!(lines.len(), 1, "{lines:#?}");
         assert_eq!(lines[0].key, "file README", "{lines:#?}");
         assert_eq!(lines[0].evm, vec!["present"], "{lines:#?}");
+    }
+
+    #[test]
+    fn a_deployment_record_is_a_presence_and_other_json_flattens() {
+        let dir =
+            std::env::temp_dir().join(format!("interface-parity-files-{}", std::process::id()));
+        cmd::fresh_dir(&dir).unwrap();
+        for name in ["deployments.json", "other.json"] {
+            std::fs::write(dir.join(name), r#"{"chainId": 1}"#).unwrap();
+        }
+        let paths = ["deployments.json", "other.json"].map(str::to_owned);
+        let s = files_surface(&dir, paths, CARGO_SOURCES, CARGO_DESCRIPTIONS).unwrap();
+        std::fs::remove_dir_all(&dir).unwrap();
+        let lines = compare("p", &s, &Surface::default());
+        let keys: Vec<&str> = lines.iter().map(|l| l.key.as_str()).collect();
+        assert_eq!(
+            keys,
+            [
+                "file deployments.json",
+                "file other.json",
+                "file other.json#/chainId"
+            ]
+        );
     }
 
     #[test]

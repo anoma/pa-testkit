@@ -184,8 +184,8 @@ fn compare_interface(
     Ok(())
 }
 
-/// Compares each pair, leaving out what must differ between two chains
-/// ([`Line::chain_specific`]), then lists each entry in no pair as one line keyed
+/// Compares each pair, less its [`Line::one_sided_dependency`] lines, then
+/// lists each entry in no pair as one line keyed
 /// `subject`: everything it publishes is on its side only, and the line
 /// counts it. A name may sit in several pairs. Pairs whose either side failed
 /// to extract add no lines; the failure itself is in the report.
@@ -213,7 +213,7 @@ fn compare_all(
             lines.extend(
                 compare(&label, evm, solana)
                     .into_iter()
-                    .filter(|line| !line.chain_specific()),
+                    .filter(|line| !line.one_sided_dependency()),
             );
         }
         labels.push(label);
